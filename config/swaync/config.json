@@ -1,0 +1,41 @@
+{
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 14,
+  "control-center-margin-bottom": 14,
+  "control-center-margin-right": 14,
+  "notification-window-width": 380,
+  "control-center-width": 380,
+  "fit-to-screen": true,
+  "notification-icon-size": 40,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 200,
+  "timeout": 5,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "widgets": ["buttons-grid", "volume", "backlight", "mpris", "title", "dnd", "notifications"],
+  "widget-config": {
+    "title": { "text": "Notificaciones", "clear-all-button": true, "button-text": "Borrar todo" },
+    "dnd": { "text": "No molestar" },
+    "volume": { "label": "󰕾" },
+    "backlight": { "label": "󰃟" },
+    "mpris": { "image-size": 56, "image-radius": 10 },
+    "buttons-grid": {
+      "actions": [
+        { "label": "󰖩",  "command": "sh -c 'nmcli radio wifi | grep -q enabled && nmcli radio wifi off || nmcli radio wifi on'" },
+        { "label": "󰂯",    "command": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'" },
+        { "label": "󰖔",  "command": "swaync-client -d" },
+        { "label": "󰄀",   "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/hypr/scripts/screenshot.sh full'" },
+        { "label": "󰌾",  "command": "sh -c 'swaync-client -cp; ~/.config/hypr/scripts/lock.sh'" },
+        { "label": "󰐥", "command": "sh -c 'swaync-client -cp; ~/.config/hypr/scripts/powermenu.sh'" }
+      ]
+    }
+  }
+}

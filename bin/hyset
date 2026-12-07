@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+F=~/.config/hypr/hyprland.lua
+if [ $# -ne 2 ]; then
+  echo "Uso: hyset opcion valor"
+  exit 1
+fi
+sed -i -E "s/^(\s*$1\s*=\s*)[^,]+/\1$2/" $F
+hyprctl reload >/dev/null
+grep -E "^\s*$1\s*=" $F

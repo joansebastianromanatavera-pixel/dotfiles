@@ -1,0 +1,88 @@
+* {
+  font-family: "Inter", "Symbols Nerd Font", sans-serif;
+  font-size: 14px;
+  color: #f5f5f7;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Panel */
+.control-center {
+  background: rgba(16, 16, 20, 0.55);
+  border: none;
+  border-radius: 16px;
+  padding: 6px;
+}
+.control-center-list, .control-center-list-placeholder { background: transparent; }
+
+/* Tarjetas de notificación (popups y dentro del panel) */
+.notification-row, .notification-row:focus, .notification-row:hover { background: transparent; outline: none; }
+.notification-background { background: transparent; padding: 4px 0; }
+.notification {
+  background: rgba(16, 16, 20, 0.55);
+  border: none;
+  border-radius: 16px;
+  padding: 10px;
+}
+.control-center .notification { background: rgba(255, 255, 255, 0.06); border-radius: 10px; }
+.notification.critical { border: 1px solid rgba(255, 122, 122, 0.6); }
+.summary { font-weight: 700; font-size: 14px; }
+.body { color: rgba(245, 245, 247, 0.75); font-size: 13px; }
+.time { color: rgba(245, 245, 247, 0.45); font-size: 12px; }
+.close-button {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  border: none;
+  min-width: 22px; min-height: 22px;
+}
+.close-button:hover { background: rgba(255, 255, 255, 0.2); }
+.notification-default-action, .notification-action {
+  background: transparent; border: none; border-radius: 10px;
+}
+.notification-default-action:hover, .notification-action:hover { background: rgba(255, 255, 255, 0.06); }
+
+/* Indicador de volumen/brillo (barra de progreso) */
+progressbar trough { background: rgba(255, 255, 255, 0.12); border-radius: 10px; min-height: 6px; }
+progressbar progress { background: #f5f5f7; border-radius: 10px; min-height: 6px; }
+
+/* Botones rápidos */
+.widget-buttons-grid { padding: 6px; }
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 10px;
+  min-height: 48px;
+  font-size: 18px;
+  margin: 3px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* Sliders */
+.widget-volume, .widget-backlight {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  margin: 4px 6px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+scale trough { background: rgba(255, 255, 255, 0.12); border-radius: 10px; min-height: 6px; }
+scale highlight { background: #f5f5f7; border-radius: 10px; }
+scale slider { background: #ffffff; border-radius: 50%; min-width: 14px; min-height: 14px; border: none; }
+
+/* Música */
+.widget-mpris-player {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  margin: 4px 6px;
+  padding: 10px;
+}
+
+/* Título y no molestar */
+.widget-title { margin: 10px 10px 4px 10px; font-size: 15px; font-weight: 700; }
+.widget-title > button {
+  background: rgba(255, 255, 255, 0.08); border: none; border-radius: 10px; padding: 4px 10px; font-size: 12px;
+}
+.widget-dnd { margin: 4px 10px 8px 10px; font-size: 13px; }
+.widget-dnd > switch { background: rgba(255, 255, 255, 0.12); border-radius: 10px; border: none; }
+.widget-dnd > switch:checked { background: rgba(255, 255, 255, 0.5); }
+.widget-dnd > switch slider { background: #ffffff; border-radius: 10px; }

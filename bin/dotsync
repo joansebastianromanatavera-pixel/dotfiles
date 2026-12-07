@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Uso: dotsync ["mensaje"]   → guarda tu configuración actual en GitHub
+set -e
+D=~/dotfiles
+EX=(--exclude '*.bak*' --exclude '.wallpaper' --exclude 'cache' --exclude 'Cache*' --exclude '*.log')
+mkdir -p $D/config $D/home $D/icons $D/bin
+
+for c in hypr waybar wofi swaync kitty mako waypaper gtk-3.0 gtk-4.0 fontconfig; do
+  [ -d ~/.config/$c ] && rsync -a --delete "${EX[@]}" ~/.config/$c/ $D/config/$c/
+done
+mkdir -p $D/config/VSCodium/User
+cp -f ~/.config/VSCodium/User/settings.json $D/config/VSCodium/User/ 2>/dev/null || true
+cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
+cp -f ~/.zshrc $D/home/ 2>/dev/null || true
+for b in hyset dotsync; do cp -f ~/.local/bin/$b $D/bin/ 2>/dev/null || true; done
+rsync -a --delete ~/.local/share/icons/iPad-Pointer/ $D/icons/iPad-Pointer/ 2>/dev/null || true
+mkdir -p $D/wallpapers
+rsync -a "$(xdg-user-dir PICTURES)/Wallpapers/" $D/wallpapers/ 2>/dev/null || true
+
+# Lista de paquetes instalados por ti
+dnf repoquery --userinstalled --qf '%{name}\n' 2>/dev/null | sort -u > $D/packages.txt || true
+
+cd $D
+git add -A
+if git diff --cached --quiet; then
+  echo "Sin cambios."
+else
+  git commit -qm "${1:-Actualización $(date '+%Y-%m-%d %H:%M')}"
+  git push -q
+  echo "Configuración guardada en GitHub."
+fi

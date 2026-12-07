@@ -1,0 +1,23 @@
+{
+  "editor.fontFamily": "'JetBrains Mono', monospace",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 1.6,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "editor.minimap.enabled": false,
+  "editor.renderLineHighlight": "gutter",
+  "editor.padding.top": 12,
+  "workbench.colorTheme": "Dark Modern",
+  "workbench.iconTheme": "vs-seti",
+  "workbench.list.smoothScrolling": true,
+  "workbench.startupEditor": "none",
+  "window.titleBarStyle": "custom",
+  "window.menuBarVisibility": "toggle",
+  "window.zoomLevel": 0,
+  "terminal.integrated.fontFamily": "'JetBrains Mono'",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "breadcrumbs.enabled": false,
+  "telemetry.telemetryLevel": "off"
+}

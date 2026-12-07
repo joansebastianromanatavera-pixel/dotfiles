@@ -1,0 +1,55 @@
+* {
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+window { background-color: transparent; }
+
+#outer-box {
+  background-color: rgba(16, 16, 20, 0.55);
+  border-radius: 16px;
+  padding: 6px;
+}
+
+/* Campo integrado: sin caja, solo una línea fina debajo */
+#input {
+  padding: 12px 10px 14px 10px;
+  color: #f5f5f7;
+  caret-color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 19px;
+}
+#input image { margin-right: 10px; color: rgba(255, 255, 255, 0.45); }
+
+#scroll, scrolledwindow, viewport, #inner-box, flowbox, flowboxchild { background-color: transparent; }
+#scroll { margin-top: 6px; }
+
+#entry { padding: 8px 10px; border-radius: 10px; }
+flowboxchild:selected, #entry:selected {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+#img  { margin-right: 12px; }
+#text { color: #f5f5f7; }
+/* fix-entrada */
+entry, #input, #input:focus, #input:hover, #input:backdrop {
+  background-color: transparent;
+  background-image: none;
+  border-image: none;
+  border-top: none; border-left: none; border-right: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  caret-color: #ffffff;
+  -gtk-secondary-caret-color: #ffffff;
+}
+#input text, entry text { caret-color: #ffffff; }
+#input selection { background-color: rgba(255, 255, 255, 0.25); }
