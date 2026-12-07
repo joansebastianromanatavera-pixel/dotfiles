@@ -1,6 +1,6 @@
 * {
   font-family: "Inter", "Symbols Nerd Font", sans-serif;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   border: none;
   border-radius: 0;
@@ -15,7 +15,7 @@ window#waybar { background: transparent; color: #f5f5f7; }
 
 .modules-left, .modules-center, .modules-right {
   background-color: rgba(16, 16, 20, 0.385);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 0 6px;
   transition: background-color 250ms ease;
 }
@@ -25,8 +25,8 @@ window#waybar { background: transparent; color: #f5f5f7; }
 
 #workspaces button, #taskbar button {
   padding: 0 8px;
-  margin: 5px 0;
-  border-radius: 10px;
+  margin: 4px 0;
+  border-radius: 9px;
   background: transparent;
   color: rgba(255, 255, 255, 0.4);
   transition: background-color 200ms ease, color 200ms ease;
@@ -37,8 +37,8 @@ window#waybar { background: transparent; color: #f5f5f7; }
 
 #clock, #network, #pulseaudio, #battery {
   padding: 0 10px;
-  margin: 5px 0;
-  border-radius: 10px;
+  margin: 4px 0;
+  border-radius: 9px;
   color: #f5f5f7;
   transition: background-color 200ms ease;
 }
@@ -50,7 +50,7 @@ window#waybar { background: transparent; color: #f5f5f7; }
 
 tooltip {
   background: rgba(16, 16, 20, 0.85);
-  border-radius: 10px;
+  border-radius: 9px;
 }
 tooltip label { color: #f5f5f7; padding: 4px 6px; }
 /* iconos */
@@ -59,8 +59,8 @@ tooltip label { color: #f5f5f7; padding: 4px 6px; }
 /* fase12 */
 #bluetooth {
   padding: 0 9px;
-  margin: 5px 0;
-  border-radius: 10px;
+  margin: 4px 0;
+  border-radius: 9px;
   color: #f5f5f7;
   transition: background-color 200ms ease;
 }
@@ -70,9 +70,17 @@ tooltip label { font-family: "JetBrains Mono", monospace; font-size: 13px; paddi
 /* fase5 */
 #custom-notification {
   padding: 0 10px 0 9px;
-  margin: 5px 0;
-  border-radius: 10px;
+  margin: 4px 0;
+  border-radius: 9px;
   color: #f5f5f7;
   transition: background-color 200ms ease;
 }
 #custom-notification:hover { background: rgba(255, 255, 255, 0.08); }
+#custom-power {
+  padding: 0 10px 0 8px;
+  margin: 4px 0;
+  border-radius: 9px;
+  color: #f5f5f7;
+  transition: background-color 200ms ease;
+}
+#custom-power:hover { background: rgba(255, 255, 255, 0.08); }

@@ -6,7 +6,7 @@ local menu        = "pkill -x wofi || wofi --show drun"
 local s           = "~/.config/hypr/scripts/"
 
 -- Apps
-hl.bind(mainMod .. " + V",      hl.dsp.exec_cmd("codium --ozone-platform=wayland"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/app.sh '^(codium|VSCodium)$' codium --ozone-platform=wayland"))
 hl.bind("ALT + space",          hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + T",      hl.dsp.exec_cmd(terminal))
@@ -56,7 +56,6 @@ hl.bind("ALT + Print",             hl.dsp.exec_cmd(s .. "screenshot.sh window"))
 -- Fondos, portapapeles, sistema
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(s .. "wallpaper.sh"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(s .. "wallpaper.sh random"))
-hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd(s .. "clipboard.sh"))
 hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("~/.config/hypr/scripts/lock.sh"))
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd(s .. "powermenu.sh"))

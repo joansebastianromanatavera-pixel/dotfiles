@@ -1,7 +1,7 @@
 ------------------
 ---- MONITORS ----
 ------------------
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 0.83 })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -28,7 +28,7 @@ end)
 -------------------------------
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "iPad-Pointer")
+hl.env("XCURSOR_THEME", "Mac-Pointer")
 hl.env("QT_STYLE_OVERRIDE", "Adwaita-Dark")
 
 -----------------------
@@ -36,8 +36,8 @@ hl.env("QT_STYLE_OVERRIDE", "Adwaita-Dark")
 -----------------------
 hl.config({
     general = {
-        gaps_in  = 6,
-        gaps_out = 14,
+        gaps_in  = 5,
+        gaps_out = 12,
         border_size = 1,
         col = {
             active_border   = "rgba(ffffffaa)",
@@ -49,7 +49,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 16,
+        rounding       = 14,
         rounding_power = 2,
 
         active_opacity   = 0.8,
@@ -125,7 +125,6 @@ hl.config({
     },
 })
 
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 ---------------------
 ---- WINDOWS AND LAYERS --------
@@ -166,3 +165,10 @@ dofile(os.getenv("HOME") .. "/.config/hypr/anim.lua")
 -- Centro de control y notificaciones: blur + animaciones
 hl.layer_rule({ name = "blur-swaync-cc",    match = { namespace = "swaync-control-center" },      blur = true, ignore_alpha = 0.1, animation = "slide right" })
 hl.layer_rule({ name = "blur-swaync-notif", match = { namespace = "swaync-notification-window" }, blur = true, ignore_alpha = 0.1, animation = "slide right" })
+
+-- Gestos
+dofile(os.getenv("HOME") .. "/.config/hypr/gestures.lua")
+
+
+-- Ocultar aviso de hyprland-guiutils (no está empaquetado para Fedora)
+hl.config({ misc = { disable_hyprland_guiutils_check = true } })

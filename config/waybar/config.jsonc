@@ -1,10 +1,10 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "margin-top": 14,
-  "margin-left": 14,
-  "margin-right": 14,
+  "height": 32,
+  "margin-top": 12,
+  "margin-left": 12,
+  "margin-right": 12,
   "spacing": 0,
   "modules-left": [
     "hyprland/workspaces",
@@ -18,7 +18,7 @@
     "network",
     "pulseaudio",
     "battery",
-    "custom/notification"
+    "custom/power"
   ],
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -29,7 +29,7 @@
   },
   "wlr/taskbar": {
     "format": "{icon}",
-    "icon-size": 18,
+    "icon-size": 16,
     "tooltip-format": "{title}",
     "on-click": "activate",
     "on-click-middle": "close"
@@ -49,22 +49,22 @@
     }
   },
   "network": {
-    "format-wifi": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">{icon}</span>",
+    "format-wifi": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>",
     "format-icons": [
       "󰤟",
       "󰤢",
       "󰤥",
       "󰤨"
     ],
-    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰈀</span>",
-    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰤮</span>",
+    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰈀</span>",
+    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰤮</span>",
     "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
     "tooltip-format-disconnected": "Sin conexión",
     "on-click": "kitty --class floating-term nmtui"
   },
   "pulseaudio": {
-    "format": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">{icon}</span>",
-    "format-muted": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰖁</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>",
+    "format-muted": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰖁</span>",
     "format-icons": {
       "default": [
         "󰕿",
@@ -79,8 +79,8 @@
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
   },
   "battery": {
-    "format": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">{icon}</span>  {capacity}%",
-    "format-charging": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂄</span>  {capacity}%",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>  {capacity}%",
+    "format-charging": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂄</span>  {capacity}%",
     "format-icons": [
       "󰁺",
       "󰁻",
@@ -100,33 +100,19 @@
     "tooltip-format": "{timeTo}"
   },
   "bluetooth": {
-    "format": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂯</span>",
-    "format-off": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂲</span>",
-    "format-disabled": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂲</span>",
-    "format-connected": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂱</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂯</span>",
+    "format-off": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂲</span>",
+    "format-disabled": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂲</span>",
+    "format-connected": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂱</span>",
     "format-no-controller": "",
     "tooltip-format": "Bluetooth: {status}",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
     "on-click": "blueman-manager"
   },
-  "custom/notification": {
-    "tooltip": false,
-    "format": "{icon}",
-    "format-icons": {
-      "none": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂚</span>",
-      "notification": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂞</span>",
-      "dnd-none": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂛</span>",
-      "dnd-notification": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂛</span>",
-      "inhibited-none": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂚</span>",
-      "inhibited-notification": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂞</span>",
-      "dnd-inhibited-none": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂛</span>",
-      "dnd-inhibited-notification": "<span font_desc=\"Symbols Nerd Font 13\" rise=\"-1000\">󰂛</span>"
-    },
-    "return-type": "json",
-    "exec": "swaync-client -swb",
-    "on-click": "swaync-client -t -sw",
-    "on-click-right": "swaync-client -d -sw",
-    "escape": true
+  "custom/power": {
+    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰐥</span>",
+    "tooltip-format": "Apagar, reiniciar, suspender",
+    "on-click": "~/.config/hypr/scripts/powermenu.sh"
   }
 }

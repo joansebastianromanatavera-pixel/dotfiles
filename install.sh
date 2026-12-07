@@ -45,7 +45,7 @@ echo ">> Tema..."
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
-gsettings set org.gnome.desktop.interface cursor-theme 'iPad-Pointer'
+gsettings set org.gnome.desktop.interface cursor-theme 'Mac-Pointer'
 gsettings set org.gnome.desktop.interface font-name 'Inter 11'
 gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11'
 gsettings set org.gnome.desktop.interface font-antialiasing 'grayscale'

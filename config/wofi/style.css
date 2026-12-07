@@ -1,6 +1,6 @@
 * {
   font-family: "Inter", sans-serif;
-  font-size: 17px;
+  font-size: 14px;
   background-color: transparent;
   background-image: none;
   border: none;
@@ -14,7 +14,7 @@ window { background-color: transparent; }
 
 #outer-box {
   background-color: rgba(16, 16, 20, 0.55);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 6px;
 }
 
@@ -24,7 +24,7 @@ window { background-color: transparent; }
   color: #f5f5f7;
   caret-color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 19px;
+  font-size: 16px;
 }
 #input image { margin-right: 10px; color: rgba(255, 255, 255, 0.45); }
 

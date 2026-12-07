@@ -13,7 +13,7 @@ cp -f ~/.config/VSCodium/User/settings.json $D/config/VSCodium/User/ 2>/dev/null
 cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
 cp -f ~/.zshrc $D/home/ 2>/dev/null || true
 for b in hyset dotsync; do cp -f ~/.local/bin/$b $D/bin/ 2>/dev/null || true; done
-rsync -a --delete ~/.local/share/icons/iPad-Pointer/ $D/icons/iPad-Pointer/ 2>/dev/null || true
+rsync -a --delete ~/.local/share/icons/Mac-Pointer/ $D/icons/Mac-Pointer/ 2>/dev/null || true
 mkdir -p $D/wallpapers
 rsync -a "$(xdg-user-dir PICTURES)/Wallpapers/" $D/wallpapers/ 2>/dev/null || true
 

@@ -24,6 +24,7 @@ bash
 bash-color-prompt
 bash-completion
 bc
+bear
 bind-utils
 blueman
 bluez-cups
@@ -37,6 +38,8 @@ cava
 chrony
 cifs-utils
 cirrus-audio-firmware
+clang
+clang-tools-extra
 cliphist
 cmake
 codium
@@ -106,6 +109,7 @@ gdm
 gh
 ghostscript
 git
+git-delta
 glibc
 glibc-all-langpacks
 glibc-langpack-es
@@ -142,6 +146,7 @@ gnome-user-docs
 gnome-user-share
 gnome-weather
 gnupg2
+golang
 grim
 grub2-efi-ia32
 grub2-efi-ia32-cdboot
@@ -172,6 +177,8 @@ gvfs-smb
 hfsplus-tools
 hostname
 hplip
+htop
+httpie
 hunspell
 hyperv-daemons
 hyprland
@@ -220,6 +227,7 @@ libsane-hpaio
 libva-intel-media-driver
 linux-firmware
 livesys-scripts
+lldb
 localsearch
 logrotate
 loupe
@@ -233,12 +241,14 @@ mako
 man-db
 man-pages
 mate-polkit
+maven
 mcelog
 mdadm
 mediawriter
 mesa-dri-drivers
 mesa-libEGL
 mesa-vulkan-drivers
+meson
 microcode_ctl
 ModemManager
 mpage
@@ -259,6 +269,7 @@ NetworkManager-ssh-gnome
 NetworkManager-wifi
 NetworkManager-wwan
 nfs-utils
+ninja-build
 nmap-ncat
 nodejs
 nodejs22-npm
@@ -285,6 +296,7 @@ parted
 passwdqc
 pavucontrol
 pciutils
+pgcli
 pinentry-gnome3
 pinfo
 pipewire-alsa
@@ -297,14 +309,19 @@ plocate
 plymouth
 plymouth-system-theme
 podman
+podman-compose
+podman-docker
 policycoreutils
 policycoreutils-python-utils
 polkit
+postgresql-contrib
+postgresql-server
 prefixdevname
 procps-ng
 psacct
 psmisc
 ptyxis
+python3-devel
 python3-pip
 python3-virtualenv
 qcom-wwan-firmware
@@ -338,6 +355,7 @@ sos
 speech-dispatcher
 spice-vdagent
 spice-webdavd
+sqlite
 sssd-common
 sssd-kcm
 sssd-proxy
@@ -368,6 +386,7 @@ uresourced
 usb_modeswitch
 usbutils
 util-linux
+valgrind
 vim-minimal
 virtualbox-guest-additions
 vte-profile

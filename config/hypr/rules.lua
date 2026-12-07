@@ -38,13 +38,6 @@ hl.window_rule({
 -- APPS FIJAS POR ESPACIO DE TRABAJO
 -- 1 Navegador · 2 Terminal y código · 3 Archivos · 4 Música y chat
 -------------------------------------------------
-local spaces = {
-  { "^(firefox|org.mozilla.firefox)$", "1" },
-  { "^(kitty)$", "2" },
-  { "^(codium|VSCodium|code-oss)$", "2" },
-  { "^(org.gnome.Nautilus)$", "3" },
-  { "^(Spotify|spotify|discord|vesktop|org.telegram.desktop|com.github.th_ch.youtube_music)$", "4" },
-}
-for i, s in ipairs(spaces) do
-  hl.window_rule({ name = "ws-" .. i, match = { class = s[1] }, workspace = s[2] })
-end
+
+-- Editor de código siempre sólido para leer bien
+hl.window_rule({ name = "codium-opaque", match = { class = "^(codium|VSCodium)$" }, opaque = true })
