@@ -14,13 +14,13 @@
 window#waybar { background: transparent; color: #f5f5f7; }
 
 .modules-left, .modules-center, .modules-right {
-  background-color: rgba(16, 16, 20, 0.385);
+  background-color: rgba(16, 16, 20, 0.34);
   border-radius: 14px;
   padding: 0 6px;
   transition: background-color 250ms ease;
 }
 .modules-left:hover, .modules-center:hover, .modules-right:hover {
-  background-color: rgba(16, 16, 20, 0.44);
+  background-color: rgba(16, 16, 20, 0.41);
 }
 
 #workspaces button, #taskbar button {
