@@ -84,3 +84,10 @@ tooltip label { font-family: "JetBrains Mono", monospace; font-size: 13px; paddi
   transition: background-color 200ms ease;
 }
 #custom-power:hover { background: rgba(255, 255, 255, 0.08); }
+/* alineación de iconos */
+#bluetooth, #network, #pulseaudio, #battery, #custom-power {
+  padding: 0 8px;
+  margin: 4px 0;
+  min-width: 0;
+}
+#custom-power { padding-right: 10px; }

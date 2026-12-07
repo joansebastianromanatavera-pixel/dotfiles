@@ -26,9 +26,9 @@ end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Mac-Pointer")
+hl.env("XCURSOR_SIZE", "16")
+hl.env("HYPRCURSOR_SIZE", "16")
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("QT_STYLE_OVERRIDE", "Adwaita-Dark")
 
 -----------------------
@@ -172,3 +172,6 @@ dofile(os.getenv("HOME") .. "/.config/hypr/gestures.lua")
 
 -- Ocultar aviso de hyprland-guiutils (no está empaquetado para Fedora)
 hl.config({ misc = { disable_hyprland_guiutils_check = true } })
+
+-- Usar temas de cursor clásicos (XCursor) para el puntero personalizado
+hl.config({ cursor = { enable_hyprcursor = false } })

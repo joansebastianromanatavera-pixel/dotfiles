@@ -49,22 +49,22 @@
     }
   },
   "network": {
-    "format-wifi": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>",
+    "format-wifi": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>",
     "format-icons": [
       "󰤟",
       "󰤢",
       "󰤥",
       "󰤨"
     ],
-    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰈀</span>",
-    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰤮</span>",
+    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 11\">󰈀</span>",
+    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 11\">󰤮</span>",
     "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
     "tooltip-format-disconnected": "Sin conexión",
     "on-click": "kitty --class floating-term nmtui"
   },
   "pulseaudio": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>",
-    "format-muted": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰖁</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>",
+    "format-muted": "<span font_desc=\"Symbols Nerd Font 11\">󰖁</span>",
     "format-icons": {
       "default": [
         "󰕿",
@@ -79,8 +79,8 @@
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
   },
   "battery": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">{icon}</span>  {capacity}%",
-    "format-charging": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂄</span>  {capacity}%",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>  {capacity}%",
+    "format-charging": "<span font_desc=\"Symbols Nerd Font 11\">󰂄</span>  {capacity}%",
     "format-icons": [
       "󰁺",
       "󰁻",
@@ -100,10 +100,10 @@
     "tooltip-format": "{timeTo}"
   },
   "bluetooth": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂯</span>",
-    "format-off": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂲</span>",
-    "format-disabled": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂲</span>",
-    "format-connected": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰂱</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\">󰂯</span>",
+    "format-off": "<span font_desc=\"Symbols Nerd Font 11\">󰂲</span>",
+    "format-disabled": "<span font_desc=\"Symbols Nerd Font 11\">󰂲</span>",
+    "format-connected": "<span font_desc=\"Symbols Nerd Font 11\">󰂱</span>",
     "format-no-controller": "",
     "tooltip-format": "Bluetooth: {status}",
     "tooltip-format-connected": "{device_enumerate}",
@@ -111,7 +111,7 @@
     "on-click": "blueman-manager"
   },
   "custom/power": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\" rise=\"-1000\">󰐥</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 11\">󰐥</span>",
     "tooltip-format": "Apagar, reiniciar, suspender",
     "on-click": "~/.config/hypr/scripts/powermenu.sh"
   }
