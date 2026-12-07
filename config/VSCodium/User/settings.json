@@ -10,7 +10,7 @@
   "editor.minimap.enabled": false,
   "editor.renderLineHighlight": "gutter",
   "editor.padding.top": 12,
-  "workbench.colorTheme": "Dark Modern",
+  "workbench.colorTheme": "Tokyo Night Storm",
   "workbench.iconTheme": "vs-seti",
   "workbench.list.smoothScrolling": true,
   "workbench.startupEditor": "none",

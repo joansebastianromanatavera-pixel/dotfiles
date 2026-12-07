@@ -91,3 +91,11 @@ tooltip label { font-family: "JetBrains Mono", monospace; font-size: 13px; paddi
   min-width: 0;
 }
 #custom-power { padding-right: 10px; }
+/* cuadricula de iconos */
+#bluetooth, #network, #pulseaudio, #custom-power {
+  min-width: 28px;
+  padding: 0;
+  margin: 4px 0;
+}
+#battery { min-width: 54px; padding: 0 4px; margin: 4px 0; }
+.modules-right { padding: 0 6px; }

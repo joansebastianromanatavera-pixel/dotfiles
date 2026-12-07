@@ -49,70 +49,80 @@
     }
   },
   "network": {
-    "format-wifi": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>",
+    "format-wifi": "{icon}",
     "format-icons": [
-      "󰤟",
-      "󰤢",
-      "󰤥",
-      "󰤨"
+      "<span font_desc=\"Symbols Nerd Font 11.5\" rise=\"183\">󰤟</span>",
+      "<span font_desc=\"Symbols Nerd Font 11.5\" rise=\"183\">󰤢</span>",
+      "<span font_desc=\"Symbols Nerd Font 11.5\" rise=\"183\">󰤥</span>",
+      "<span font_desc=\"Symbols Nerd Font 11.5\" rise=\"154\">󰤨</span>"
     ],
-    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 11\">󰈀</span>",
-    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 11\">󰤮</span>",
+    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 11.5\" rise=\"183\">󰈀</span>",
+    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰤮</span>",
     "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
     "tooltip-format-disconnected": "Sin conexión",
-    "on-click": "kitty --class floating-term nmtui"
+    "on-click": "kitty --class floating-term nmtui",
+    "align": 0.5,
+    "justify": "center"
   },
   "pulseaudio": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>",
-    "format-muted": "<span font_desc=\"Symbols Nerd Font 11\">󰖁</span>",
+    "format": "{icon}",
+    "format-muted": "<span font_desc=\"Symbols Nerd Font 12.0\" rise=\"0\">󰖁</span>",
     "format-icons": {
       "default": [
-        "󰕿",
-        "󰖀",
-        "󰕾"
+        "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-461\">󰕿</span>",
+        "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-461\">󰖀</span>",
+        "<span font_desc=\"Symbols Nerd Font 12.0\" rise=\"0\">󰕾</span>"
       ]
     },
     "tooltip-format": "Volumen {volume}%",
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+    "align": 0.5,
+    "justify": "center"
   },
   "battery": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\">{icon}</span>  {capacity}%",
-    "format-charging": "<span font_desc=\"Symbols Nerd Font 11\">󰂄</span>  {capacity}%",
+    "format": "{icon} {capacity}%",
+    "format-charging": "<span font_desc=\"Symbols Nerd Font 11.0\" rise=\"307\">󰂄</span> {capacity}%",
     "format-icons": [
-      "󰁺",
-      "󰁻",
-      "󰁼",
-      "󰁽",
-      "󰁾",
-      "󰁿",
-      "󰂀",
-      "󰂁",
-      "󰂂",
-      "󰁹"
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁺</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁻</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁼</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁽</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁾</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁿</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂀</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂁</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂂</span>",
+      "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰁹</span>"
     ],
     "states": {
       "warning": 25,
       "critical": 12
     },
-    "tooltip-format": "{timeTo}"
+    "tooltip-format": "{timeTo}",
+    "align": 0.5,
+    "justify": "center"
   },
   "bluetooth": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\">󰂯</span>",
-    "format-off": "<span font_desc=\"Symbols Nerd Font 11\">󰂲</span>",
-    "format-disabled": "<span font_desc=\"Symbols Nerd Font 11\">󰂲</span>",
-    "format-connected": "<span font_desc=\"Symbols Nerd Font 11\">󰂱</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂯</span>",
+    "format-off": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂲</span>",
+    "format-disabled": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂲</span>",
+    "format-connected": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂱</span>",
     "format-no-controller": "",
     "tooltip-format": "Bluetooth: {status}",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "blueman-manager"
+    "on-click": "blueman-manager",
+    "align": 0.5,
+    "justify": "center"
   },
   "custom/power": {
-    "format": "<span font_desc=\"Symbols Nerd Font 11\">󰐥</span>",
+    "format": "<span font_desc=\"Symbols Nerd Font 12.5\" rise=\"-154\">󰐥</span>",
     "tooltip-format": "Apagar, reiniciar, suspender",
-    "on-click": "~/.config/hypr/scripts/powermenu.sh"
+    "on-click": "~/.config/hypr/scripts/powermenu.sh",
+    "align": 0.5,
+    "justify": "center"
   }
 }

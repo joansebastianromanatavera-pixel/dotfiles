@@ -32,6 +32,7 @@ brcmfmac-firmware
 brightnessctl
 brltty
 btop
+btrfs-assistant
 btrfs-progs
 bzip2
 cava
@@ -190,6 +191,7 @@ ibus-hangul
 ibus-libpinyin
 ibus-m17n
 ibus-typing-booster
+inotify-tools
 intel-audio-firmware
 intel-gpu-firmware
 intel-lpmd
@@ -215,6 +217,7 @@ kexec-tools
 kitty
 kmscon
 less
+libdnf5-plugin-actions
 libertas-firmware
 libglvnd-gles
 libreoffice-calc
@@ -225,6 +228,7 @@ libreoffice-writer
 librsvg2
 libsane-hpaio
 libva-intel-media-driver
+libva-utils
 linux-firmware
 livesys-scripts
 lldb
@@ -316,11 +320,13 @@ policycoreutils-python-utils
 polkit
 postgresql-contrib
 postgresql-server
+powertop
 prefixdevname
 procps-ng
 psacct
 psmisc
 ptyxis
+python3-btrfsutil
 python3-devel
 python3-pip
 python3-virtualenv
@@ -350,6 +356,7 @@ showtime
 simple-scan
 slurp
 smartmontools
+snapper
 snapshot
 sos
 speech-dispatcher

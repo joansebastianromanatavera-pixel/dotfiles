@@ -11,10 +11,6 @@ hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 -- 3 dedos ↑    : pantalla completa
 hl.gesture({ fingers = 3, direction = "up", action = "fullscreen" })
 
--- 3 dedos ↓    : minimizar la ventana (la guarda en "Minimizadas")
-hl.gesture({ fingers = 3, direction = "down", action = function()
-  hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
-end })
 
 -- 4 dedos ↓    : mostrar / ocultar las ventanas minimizadas
 hl.gesture({ fingers = 4, direction = "down", action = "special", workspace_name = "minimized" })
