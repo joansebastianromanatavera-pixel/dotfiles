@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Actualiza el sistema (Hyprland queda congelado) con punto de restauración previo
+set -e
+N=$(sudo snapper -c root create -p -d "Antes de actualizar $(date '+%d/%m %H:%M')" -u important=yes)
+echo ">> Punto de restauración #$N creado."
+sudo dnf upgrade --refresh -y
+flatpak update -y 2>/dev/null || true
+echo
+echo ">> Listo. Si algo falla después de reiniciar:  deshacer $N"

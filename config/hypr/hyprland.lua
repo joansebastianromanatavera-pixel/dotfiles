@@ -180,3 +180,7 @@ hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 
 -- Pantalla completa con el mismo cristal que la ventana activa
 hl.config({ decoration = { fullscreen_opacity = 0.75 } })
+
+-- Pantallas: portátil a la izquierda, HDMI a la derecha (sin recalcular al conectar)
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })

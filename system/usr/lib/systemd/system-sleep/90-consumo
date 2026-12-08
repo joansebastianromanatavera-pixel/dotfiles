@@ -1,0 +1,19 @@
+#!/bin/sh
+B=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[ -z "$B" ] && exit 0
+T=/run/sleep-start
+S0=/sys/devices/system/cpu/cpuidle/low_power_idle_system_residency_us
+case "$1" in
+  pre)
+    echo "$(date +%s) $(cat $B/capacity) $(cat $S0 2>/dev/null || echo 0)" > $T ;;
+  post)
+    [ -f $T ] || exit 0
+    read t0 c0 r0 < $T
+    t1=$(date +%s); c1=$(cat $B/capacity); r1=$(cat $S0 2>/dev/null || echo 0)
+    secs=$((t1 - t0)); [ $secs -lt 60 ] && exit 0
+    used=$((c0 - c1))
+    deep=$(( secs > 0 ? (r1 - r0) / 10000 / secs : 0 ))
+    printf "%s  %3d min  -%d%%  (%s%%/h)  reposo profundo: %d%%\n" \
+      "$(date '+%d/%m %H:%M')" $((secs/60)) $used \
+      "$(awk -v u=$used -v s=$secs 'BEGIN{printf "%.2f", u*3600/s}')" $deep >> /var/log/consumo-suspension.log ;;
+esac

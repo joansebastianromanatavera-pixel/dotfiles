@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+B=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[ -z "$B" ] && { echo "No se encontró batería"; exit 1; }
+if [ -f "$B/power_now" ]; then
+  w=$(awk '{printf "%.1f", $1/1000000}' "$B/power_now")
+else
+  w=$(awk -v c="$(cat $B/current_now)" -v v="$(cat $B/voltage_now)" 'BEGIN{printf "%.1f", c*v/1e12}')
+fi
+echo "Consumo actual: ${w} W  ·  Batería $(cat $B/capacity)%  ·  $(cat $B/status)"

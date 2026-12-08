@@ -1,24 +1,57 @@
 #!/usr/bin/env bash
-# Uso: dotsync ["mensaje"]   → guarda tu configuración actual en GitHub
+# Uso: dotsync ["mensaje"]  → guarda toda la configuración en GitHub
 set -e
 D=~/dotfiles
 EX=(--exclude '*.bak*' --exclude '.wallpaper' --exclude 'cache' --exclude 'Cache*' --exclude '*.log')
-mkdir -p $D/config $D/home $D/icons $D/bin
+mkdir -p $D/{config,home,bin,sounds,systemd-user,autostart,firefox,system,wallpapers}
 
+# --- Configuración de usuario
 for c in hypr waybar wofi swaync kitty mako waypaper gtk-3.0 gtk-4.0 fontconfig; do
   [ -d ~/.config/$c ] && rsync -a --delete "${EX[@]}" ~/.config/$c/ $D/config/$c/
 done
 mkdir -p $D/config/VSCodium/User
 cp -f ~/.config/VSCodium/User/settings.json $D/config/VSCodium/User/ 2>/dev/null || true
+codium --list-extensions > $D/config/VSCodium/extensions.txt 2>/dev/null || true
 cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
 cp -f ~/.zshrc $D/home/ 2>/dev/null || true
-for b in hyset dotsync; do cp -f ~/.local/bin/$b $D/bin/ 2>/dev/null || true; done
-rsync -a --delete ~/.local/share/icons/Mac-Pointer/ $D/icons/Mac-Pointer/ 2>/dev/null || true
-mkdir -p $D/wallpapers
+
+# --- Comandos propios (hyset, dotsync, watts, actualizar...)
+for b in hyset dotsync watts actualizar actualizar-hyprland; do
+  [ -f ~/.local/bin/$b ] && cp -f ~/.local/bin/$b $D/bin/
+done
+
+# --- Sonidos, servicios de usuario, autoarranque, Firefox
+rsync -a --delete ~/.local/share/sounds/hypr/ $D/sounds/ 2>/dev/null || true
+cp -f ~/.config/systemd/user/dotsync.{service,timer} $D/systemd-user/ 2>/dev/null || true
+cp -f ~/.config/autostart/gnome-normal.desktop $D/autostart/ 2>/dev/null || true
+for P in ~/.config/mozilla/firefox/*.default* ~/.mozilla/firefox/*.default*; do
+  [ -f "$P/user.js" ] && cp -f "$P/user.js" $D/firefox/user.js && break
+done
 rsync -a "$(xdg-user-dir PICTURES)/Wallpapers/" $D/wallpapers/ 2>/dev/null || true
 
-# Lista de paquetes instalados por ti
+# --- Archivos del sistema (/etc) que configuramos
+S=$D/system
+for f in \
+  /etc/systemd/logind.conf.d/10-lid.conf \
+  /etc/systemd/sleep.conf.d/10-hibernate.conf \
+  /usr/lib/systemd/system-sleep/10-bluetooth \
+  /usr/lib/systemd/system-sleep/90-consumo \
+  /etc/NetworkManager/conf.d/wifi-powersave.conf \
+  /etc/modprobe.d/audio-powersave.conf \
+  /etc/dnf/libdnf5-plugins/actions.d/snapper.actions \
+  /etc/default/grub-btrfs/config \
+  /etc/tuned/ppd.conf \
+  /etc/gdm/custom.conf \
+  /etc/pam.d/hyprlock; do
+  [ -f "$f" ] && mkdir -p "$S$(dirname $f)" && cp -f "$f" "$S$f"
+done
+sudo -n snapper -c root get-config 2>/dev/null > $S/snapper-root.txt || true
+cat /proc/cmdline > $S/kernel-cmdline.txt
+
+# --- Paquetes
 dnf repoquery --userinstalled --qf '%{name}\n' 2>/dev/null | sort -u > $D/packages.txt || true
+flatpak list --app --columns=application 2>/dev/null > $D/flatpaks.txt || true
+cp -f ~/.config/hypr/paquetes-congelados.txt $D/ 2>/dev/null || true
 
 cd $D
 git add -A

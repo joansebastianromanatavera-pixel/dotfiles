@@ -1,0 +1,10 @@
+#!/bin/sh
+STATE=/run/bt-was-on
+case "$1" in
+  pre)
+    if rfkill list bluetooth | grep -q "Soft blocked: no"; then
+      touch $STATE; rfkill block bluetooth
+    fi ;;
+  post)
+    [ -f $STATE ] && { rfkill unblock bluetooth; rm -f $STATE; } ;;
+esac

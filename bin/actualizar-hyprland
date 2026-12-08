@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Actualiza Hyprland a propósito, comprueba la config y la vuelve a congelar
+set -e
+N=$(sudo snapper -c root create -p -d "Antes de actualizar Hyprland" -u important=yes)
+echo ">> Punto de restauración #$N creado."
+PKGS=$(cat ~/.config/hypr/paquetes-congelados.txt)
+sudo dnf versionlock delete $PKGS
+sudo dnf upgrade --refresh -y $PKGS
+sudo dnf versionlock add $PKGS
+echo
+echo ">> Comprobando la configuración con la versión nueva..."
+ERR=$(hyprctl configerrors 2>/dev/null)
+if [ -n "$(echo "$ERR" | tr -d '[:space:]')" ]; then
+  echo "!! La config tiene errores con la versión nueva:"
+  echo "$ERR"
+  echo "   Para volver atrás:  deshacer $N  y reinicia."
+else
+  echo ">> Config sin errores. Reinicia la sesión para usar la versión nueva."
+  echo "   Si algo va mal:  deshacer $N"
+fi
