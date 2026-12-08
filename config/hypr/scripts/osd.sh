@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+pw-play(){ [ -f "$XDG_RUNTIME_DIR/modo-silencio" ] || command pw-play "$@"; }
+paplay(){ [ -f "$XDG_RUNTIME_DIR/modo-silencio" ] || command paplay "$@"; }
 # Uso: osd.sh vol-up | vol-down | mute | bri-up | bri-down
 case "$1" in
   vol-up)   wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;

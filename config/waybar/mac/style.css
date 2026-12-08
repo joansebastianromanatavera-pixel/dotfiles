@@ -1,0 +1,29 @@
+* { font-family: "Inter", "Symbols Nerd Font", sans-serif; font-size: 13px; min-height: 0; border: none; border-radius: 0; box-shadow: none; }
+window#waybar { background: transparent; color: #f5f5f7; }
+#workspaces { padding: 0 2px 0 10px; }
+#workspaces button { padding: 0 4px; margin: 4px 0; border-radius: 8px; color: rgba(255, 255, 255, 0.6); background: transparent; }
+#workspaces button.active { color: #ffffff; }
+#workspaces button:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+#taskbar { padding: 0 2px; }
+#taskbar button { padding: 0 5px; margin: 3px 1px; background: transparent; border-radius: 8px; }
+#taskbar button.active { background: rgba(255, 255, 255, 0.16); }
+#taskbar button:hover { background: rgba(255, 255, 255, 0.12); }
+#window { font-weight: 700; padding: 0 10px; margin: 3px 0; border-radius: 8px; color: #ffffff; }
+#bluetooth, #pulseaudio, #network, #battery, #custom-power, #clock {
+  min-width: 0; padding: 0 7px; margin: 3px 0; border-radius: 8px; color: #f5f5f7; transition: background-color 150ms ease; }
+#bluetooth:hover, #pulseaudio:hover, #network:hover, #battery:hover, #custom-power:hover, #clock:hover { background: rgba(255, 255, 255, 0.16); }
+#clock { padding: 0 10px 0 8px; margin-right: 6px; font-weight: 500; }
+#workspaces button, #taskbar button, #window, #bluetooth, #pulseaudio, #network, #battery, #custom-power, #clock {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+#bluetooth.off, #bluetooth.disabled, #network.disconnected { color: rgba(255, 255, 255, 0.45); }
+#battery.warning:not(.charging) { color: #ffd27a; }
+#battery.critical:not(.charging) { color: #ff7a7a; }
+tooltip { background: rgba(16, 16, 20, 0.85); border-radius: 10px; }
+tooltip label { color: #f5f5f7; padding: 8px 10px; font-size: 13px; text-shadow: none; }
+menu { background-color: rgba(16, 16, 20, 0.55); border-radius: 14px; padding: 6px; border: none; box-shadow: none; }
+menuitem { padding: 9px 14px; border-radius: 10px; color: #f5f5f7; font-family: "Inter"; font-size: 14px; }
+menuitem:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+/* luna de modo silencio */
+#custom-silencio { padding: 0 7px; margin: 3px 0; border-radius: 8px; color: #f5f5f7; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+#custom-silencio:hover { background: rgba(255, 255, 255, 0.16); }

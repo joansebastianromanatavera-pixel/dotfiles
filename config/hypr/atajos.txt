@@ -39,3 +39,4 @@ Super + Esc              Apagar · Reiniciar · Suspender
 Super + Shift + R        Recargar config y barra
 Super + Shift + M        Cerrar sesión
 Super + K                Esta lista
+F8                Modo silencio (notificaciones y sonidos)

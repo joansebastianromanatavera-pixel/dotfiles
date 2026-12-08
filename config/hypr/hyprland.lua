@@ -187,3 +187,4 @@ hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", s
 
 -- Color neutro detrás de todo (se ve en las transiciones en lugar de negro)
 hl.config({ misc = { background_color = 0xff000000 } })
+hl.layer_rule({ name = "blur-waybar-menu", match = { namespace = "waybar" }, blur = true, blur_popups = true, ignore_alpha = 0.1 })

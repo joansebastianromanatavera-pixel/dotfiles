@@ -1,0 +1,126 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+  "exclusive": true,
+  "modules-left": [
+    "hyprland/workspaces",
+    "wlr/taskbar",
+    "hyprland/window"
+  ],
+  "modules-center": [],
+  "modules-right": [
+    "custom/silencio",
+    "bluetooth",
+    "pulseaudio",
+    "network",
+    "battery",
+    "custom/power",
+    "clock"
+  ],
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "○"
+    }
+  },
+  "wlr/taskbar": {
+    "icon-size": 16,
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "tooltip-format": "{title}"
+  },
+  "hyprland/window": {
+    "format": "{class}",
+    "separate-outputs": true,
+    "max-length": 30,
+    "rewrite": {
+      ".*[Ff]irefox.*": "Firefox",
+      ".*kitty.*": "Terminal",
+      "floating-term": "Terminal",
+      ".*[Cc]odium.*": "VSCodium",
+      ".*[Nn]autilus.*": "Archivos",
+      ".*pavucontrol.*": "Sonido",
+      ".*blueman.*": "Bluetooth",
+      ".*waypaper.*": "Fondos"
+    }
+  },
+  "bluetooth": {
+    "format": "<span font_desc=\"Symbols Nerd Font 16.5\" rise=\"-1428\"></span>",
+    "format-off": "<span font_desc=\"Symbols Nerd Font 16.5\" rise=\"-1428\"></span>",
+    "format-disabled": "<span font_desc=\"Symbols Nerd Font 16.5\" rise=\"-1428\"></span>",
+    "format-connected": "<span font_desc=\"Symbols Nerd Font 16.5\" rise=\"-1428\"></span>",
+    "format-no-controller": "",
+    "tooltip-format": "Bluetooth: {status}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
+    "format-icons": {
+      "default": [
+        "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
+        "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
+        "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>"
+      ]
+    },
+    "tooltip-format": "Volumen {volume}%",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "network": {
+    "format-wifi": "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
+    "format-ethernet": "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\">󰈀</span>",
+    "format-disconnected": "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
+    "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
+    "tooltip-format-disconnected": "Sin conexión",
+    "on-click": "kitty --class floating-term nmtui"
+  },
+  "battery": {
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% <span font_desc=\"Symbols Nerd Font 10.5\" rise=\"409\"></span>{icon}",
+    "format-plugged": "{capacity}% <span font_desc=\"Symbols Nerd Font 10.5\" rise=\"409\"></span>{icon}",
+    "format-icons": [
+      "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
+      "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
+      "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
+      "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
+      "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>"
+    ]
+  },
+  "custom/power": {
+    "format": "<span font_desc=\"Symbols Nerd Font 12\" rise=\"-57\"></span>",
+    "tooltip-format": "Apagar, reiniciar, suspender",
+    "menu": "on-click",
+    "menu-file": "/home/sebastian/.config/waybar/power_menu.xml",
+    "menu-actions": {
+      "lock": "/home/sebastian/.config/hypr/scripts/powermenu.sh lock",
+      "suspend": "/home/sebastian/.config/hypr/scripts/powermenu.sh suspend",
+      "logout": "/home/sebastian/.config/hypr/scripts/powermenu.sh logout",
+      "reboot": "/home/sebastian/.config/hypr/scripts/powermenu.sh reboot",
+      "shutdown": "/home/sebastian/.config/hypr/scripts/powermenu.sh shutdown"
+    }
+  },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip": false,
+    "on-click": "swaync-client -t -sw"
+  },
+  "custom/silencio": {
+    "exec": "[ -f \"$XDG_RUNTIME_DIR/modo-silencio\" ] && echo '<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>' || echo ''",
+    "interval": "once",
+    "signal": 8,
+    "tooltip-format": "Modo silencio activo (F8 para desactivar)",
+    "on-click": "~/.config/hypr/scripts/silencio.sh"
+  }
+}

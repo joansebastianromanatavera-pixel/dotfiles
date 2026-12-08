@@ -329,6 +329,7 @@ psmisc
 ptyxis
 python3-btrfsutil
 python3-devel
+python3-evdev
 python3-pip
 python3-virtualenv
 qcom-wwan-firmware

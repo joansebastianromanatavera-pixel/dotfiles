@@ -30,6 +30,6 @@ hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 3,   bezier = "ex
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 2.5, bezier = "expo" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 6,   bezier = "expo" })
 
-hl.layer_rule({ name = "anim-wofi",  match = { namespace = "wofi" },          animation = "popin 94%" })
+hl.layer_rule({ name = "anim-wofi",  match = { namespace = "wofi" },          animation = "fade" })
 hl.layer_rule({ name = "anim-notif", match = { namespace = "notifications" }, animation = "slide right" })
 hl.layer_rule({ name = "anim-slurp", match = { namespace = "selection" },     no_anim = true })
