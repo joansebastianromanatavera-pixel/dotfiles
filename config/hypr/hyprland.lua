@@ -14,6 +14,7 @@ local menu        = "wofi --show drun"
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function ()
+    hl.exec_cmd("~/.config/hypr/scripts/lock.sh")
     hl.exec_cmd("~/.local/bin/waypaper --restore --backend swaybg")
     hl.exec_cmd("waybar")
     hl.exec_cmd("~/.config/hypr/scripts/battery-notify.sh")
@@ -166,8 +167,6 @@ dofile(os.getenv("HOME") .. "/.config/hypr/anim.lua")
 hl.layer_rule({ name = "blur-swaync-cc",    match = { namespace = "swaync-control-center" },      blur = true, ignore_alpha = 0.1, animation = "slide right" })
 hl.layer_rule({ name = "blur-swaync-notif", match = { namespace = "swaync-notification-window" }, blur = true, ignore_alpha = 0.1, animation = "slide right" })
 
--- Gestos
-dofile(os.getenv("HOME") .. "/.config/hypr/gestures.lua")
 
 
 -- Ocultar aviso de hyprland-guiutils (no está empaquetado para Fedora)
@@ -175,3 +174,9 @@ hl.config({ misc = { disable_hyprland_guiutils_check = true } })
 
 -- Usar temas de cursor clásicos (XCursor) para el puntero personalizado
 hl.config({ cursor = { enable_hyprcursor = false } })
+
+-- Pantalla completa con el mismo cristal que la ventana activa
+hl.config({ decoration = { fullscreen_opacity = 0.75 } })
+
+-- Pantalla completa con el mismo cristal que la ventana activa
+hl.config({ decoration = { fullscreen_opacity = 0.75 } })

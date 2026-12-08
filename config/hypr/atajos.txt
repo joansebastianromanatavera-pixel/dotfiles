@@ -1,0 +1,41 @@
+APPS ─────────────────────────────────────
+Alt + Espacio            Buscador de apps
+Super + Q                Terminal
+Super + Enter / T        Terminal
+Super + E                Archivos
+Super + B                Firefox
+Super + V                VSCodium
+VENTANAS ─────────────────────────────────
+Super + C                Cerrar ventana
+Super + F                Pantalla completa
+Super + Shift + F        Ventana flotante
+Super + J                Cambiar división
+Alt + Tab                Cambiar de app
+Super + Flechas          Mover el foco
+Super + Shift + Flechas  Mover ventana
+Super + Ctrl + Flechas   Cambiar tamaño
+Super + Clic izquierdo   Arrastrar ventana
+Super + Clic derecho     Redimensionar ventana
+Super + H                Minimizar
+Super + Shift + H        Ver minimizadas
+ESCRITORIOS ──────────────────────────────
+Super + 1…0              Ir al escritorio
+Super + Shift + 1…0      Mover ventana al escritorio
+Super + Tab              Siguiente escritorio
+Super + Rueda del mouse  Recorrer escritorios
+Super + S                Escritorio oculto
+Super + Alt + S          Mover ventana al oculto
+CAPTURAS ─────────────────────────────────
+Impr Pant                Captura de una zona
+Super + Shift + S        Captura de pantalla completa
+Shift + Impr Pant        Captura de pantalla completa
+Alt + Impr Pant          Captura de la ventana activa
+SISTEMA ──────────────────────────────────
+Super + W                Cambiar fondo
+Super + Shift + V        Historial del portapapeles
+Super + N                Centro de notificaciones
+Super + L                Bloquear pantalla
+Super + Esc              Apagar · Reiniciar · Suspender
+Super + Shift + R        Recargar config y barra
+Super + Shift + M        Cerrar sesión
+Super + K                Esta lista

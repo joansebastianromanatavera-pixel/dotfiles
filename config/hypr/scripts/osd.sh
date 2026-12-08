@@ -19,3 +19,10 @@ esac
 notify-send -a OSD -u low -t 1200 \
   -h string:x-canonical-private-synchronous:osd \
   -h int:value:"$v" "$t"
+# Sonido sutil
+S=~/.local/share/sounds/hypr
+case "$1" in
+  vol-up)   pw-play --volume 0.4 $S/vol-up.wav   >/dev/null 2>&1 & ;;
+  vol-down) pw-play --volume 0.4 $S/vol-down.wav >/dev/null 2>&1 & ;;
+  bri-*)    pw-play --volume 0.25 $S/bright.wav  >/dev/null 2>&1 & ;;
+esac

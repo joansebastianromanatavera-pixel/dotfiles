@@ -148,6 +148,7 @@ gnome-user-share
 gnome-weather
 gnupg2
 golang
+greetd
 grim
 grub2-efi-ia32
 grub2-efi-ia32-cdboot
