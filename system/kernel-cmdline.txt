@@ -1,1 +1,1 @@
-BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.8-300.fc45.x86_64 root=UUID=f7800f75-4729-47eb-89f2-776d68c3b142 ro rootflags=subvol=root quiet rhgb loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.8-300.fc45.x86_64 root=UUID=f7800f75-4729-47eb-89f2-776d68c3b142 ro rootflags=subvol=root loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0 quiet plymouth.enable=0 rd.plymouth=0
