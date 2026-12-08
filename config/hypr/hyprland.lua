@@ -14,7 +14,7 @@ local menu        = "wofi --show drun"
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("~/.config/hypr/scripts/lock.sh")
+    hl.exec_cmd([[ [ "$(loginctl show-session $XDG_SESSION_ID -p Service --value)" = "gdm-autologin" ] && ~/.config/hypr/scripts/lock.sh ]])
     hl.exec_cmd("~/.local/bin/waypaper --restore --backend swaybg")
     hl.exec_cmd("waybar")
     hl.exec_cmd("~/.config/hypr/scripts/battery-notify.sh")

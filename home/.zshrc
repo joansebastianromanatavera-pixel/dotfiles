@@ -28,7 +28,6 @@ alias ll='eza -l --icons --git --group-directories-first'
 alias la='eza -la --icons --git --group-directories-first'
 alias tree='eza --tree --icons'
 alias cat='bat --style=plain --paging=never'
-alias update='sudo dnf upgrade -y && flatpak update -y'
 alias reload='hyprctl reload && pkill -x waybar; waybar >/dev/null 2>&1 & disown'
 
 # ---- Plugins
