@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Ahorro automático: al bajar del 20 % sin cargador activa "Ahorro de batería"; al cargar vuelve al modo anterior.
+# Se activa/desactiva desde el menú de batería (archivo ~/.config/ahorro-auto).
+F=~/.config/ahorro-auto; PREV=~/.cache/ahorro-auto-prev
+SRV=org.freedesktop.UPower.PowerProfiles; RUTA=/org/freedesktop/UPower/PowerProfiles
+perfil(){ busctl get-property $SRV $RUTA $SRV ActiveProfile 2>/dev/null | grep -o '"[^"]*"' | tr -d '"'; }
+poner(){ busctl set-property $SRV $RUTA $SRV ActiveProfile s "$1" 2>/dev/null; }
+while true; do
+  if [ -f "$F" ]; then
+    BAT=$(upower -e | grep -i bat | head -1)
+    I=$(upower -i "$BAT")
+    PCT=$(echo "$I" | awk '/percentage/{gsub("%","",$2); print int($2)}')
+    EST=$(echo "$I" | awk '/state/{print $2}')
+    if [ "$EST" = discharging ] && [ "${PCT:-100}" -le 20 ] && [ ! -f "$F.manual" ] && [ "$(perfil)" != power-saver ]; then
+      perfil > "$PREV"; poner power-saver
+      notify-send -t 3000 "Ahorro de batería activado" "Batería al ${PCT} %"
+    elif [ "$EST" != discharging ] && [ -n "$EST" ]; then
+      if [ -f "$PREV" ]; then poner "$(cat "$PREV")"; rm -f "$PREV"; notify-send -t 2500 "Cargando" "Modo de energía restaurado"; fi
+      rm -f "$F.manual"
+    fi
+  fi
+  sleep 60
+done

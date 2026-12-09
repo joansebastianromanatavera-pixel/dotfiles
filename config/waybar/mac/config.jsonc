@@ -96,7 +96,8 @@
       "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
       "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>",
       "<span font_desc=\"Symbols Nerd Font 15\" rise=\"-971\"></span>"
-    ]
+    ],
+    "on-click": "~/.config/hypr/scripts/menu-bateria.py"
   },
   "custom/power": {
     "format": "<span font_desc=\"Symbols Nerd Font 12\" rise=\"-57\"></span>",

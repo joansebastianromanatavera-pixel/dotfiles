@@ -103,7 +103,8 @@
     },
     "tooltip-format": "{timeTo}",
     "align": 0.5,
-    "justify": "center"
+    "justify": "center",
+    "on-click": "~/.config/hypr/scripts/menu-bateria.py"
   },
   "bluetooth": {
     "format": "<span font_desc=\"Symbols Nerd Font 10.5\" rise=\"461\">󰂯</span>",

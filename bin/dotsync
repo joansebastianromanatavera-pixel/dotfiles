@@ -16,14 +16,14 @@ cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
 cp -f ~/.zshrc $D/home/ 2>/dev/null || true
 
 # --- Comandos propios (hyset, dotsync, watts, actualizar...)
-for b in hyset dotsync watts actualizar actualizar-hyprland barra teclado teclado-sonido.py revisar ethernet; do
+for b in hyset dotsync watts actualizar actualizar-hyprland barra teclado teclado-sonido.py revisar ethernet ahorro-auto; do
   [ -f ~/.local/bin/$b ] && cp -f ~/.local/bin/$b $D/bin/
 done
 
 # --- Sonidos, servicios de usuario, autoarranque, Firefox
 rsync -a --delete ~/.local/share/sounds/hypr/ $D/sounds/ 2>/dev/null || true
 mkdir -p $D/sounds-teclado && rsync -a --delete ~/.local/share/sounds/teclado/ $D/sounds-teclado/ 2>/dev/null || true
-cp -f ~/.config/systemd/user/{dotsync.service,dotsync.timer,teclado-sonido.service} $D/systemd-user/ 2>/dev/null || true
+cp -f ~/.config/systemd/user/{dotsync.service,dotsync.timer,teclado-sonido.service,ahorro-auto.service} $D/systemd-user/ 2>/dev/null || true
 cp -f ~/.config/autostart/gnome-normal.desktop $D/autostart/ 2>/dev/null || true
 for P in ~/.config/mozilla/firefox/*.default* ~/.mozilla/firefox/*.default*; do
   [ -f "$P/user.js" ] && cp -f "$P/user.js" $D/firefox/user.js && break
