@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+R=~/revision.txt
+s(){ echo -e "\n===== $1"; }
+{
+echo "Revisión $(date '+%F %T')"
+s "HYPRLAND: errores de config"; hyprctl configerrors 2>&1
+s "PROCESOS (falta = problema)"
+for p in Hyprland waybar swaync hypridle swaybg wl-paste polkit-mate-authentication-agent-1; do
+  pgrep -f "$p" >/dev/null && echo "OK    $p" || echo "FALTA $p"; done
+s "SERVICIOS FALLIDOS sistema"; systemctl --failed --no-legend
+s "SERVICIOS FALLIDOS usuario"; systemctl --user --failed --no-legend
+s "ERRORES de este arranque (resumen)"; journalctl -b -p err --no-pager -o cat 2>&1 | sort | uniq -c | sort -rn | head -25
+s "SCRIPTS: errores de sintaxis"
+for f in ~/.config/hypr/scripts/*.sh ~/.local/bin/*; do
+  head -1 "$f" 2>/dev/null | grep -q bash && { bash -n "$f" 2>&1 && echo "OK    $(basename $f)" || echo "ERROR $f"; }; done
+s "SCRIPTS sin permiso de ejecución"; find ~/.config/hypr/scripts -name "*.sh" ! -perm -u+x
+s "HYPRLOCK: errores del último inicio"; grep -iE "error|fail" ~/.cache/lock-inicio.log 2>/dev/null | head -10
+s "HYPRLOCK: módulo PAM"; grep -v "^#" /etc/pam.d/hyprlock; ls /usr/lib64/security/pam_oo7.so 2>&1
+s "WAYBAR log"; cat ~/.cache/waybar-inicio.log 2>/dev/null
+s "ARRANQUE"; cat /proc/cmdline; grub2-editenv list 2>&1; systemd-analyze 2>&1 | head -2
+s "SNAPSHOTS"; snapper list 2>&1 | tail -4; systemctl is-active grub-btrfsd snapper-timeline.timer snapper-cleanup.timer
+s "DISCO"; df -h / | tail -1
+s "VERSIONLOCK"; dnf versionlock list 2>&1 | head -15
+s "SUSPENSIÓN"; cat /sys/power/mem_sleep
+s "DOTFILES sin subir a GitHub"; git -C ~/dotfiles status --short 2>&1 | head -20; git -C ~/dotfiles log -1 --format='Último respaldo: %cr' 2>&1
+} > "$R" 2>&1
+echo "Listo: $R ($(wc -l < $R) líneas)"

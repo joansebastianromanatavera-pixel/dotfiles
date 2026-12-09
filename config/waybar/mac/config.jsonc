@@ -56,7 +56,7 @@
     "tooltip-format": "Bluetooth: {status}",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "blueman-manager"
+    "on-click": "~/.config/hypr/scripts/menu-bluetooth.py"
   },
   "pulseaudio": {
     "format": "{icon}",
@@ -69,7 +69,7 @@
       ]
     },
     "tooltip-format": "Volumen {volume}%",
-    "on-click": "pavucontrol",
+    "on-click": "~/.config/hypr/scripts/menu-audio.py",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
@@ -80,7 +80,7 @@
     "format-disconnected": "<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>",
     "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
     "tooltip-format-disconnected": "Sin conexión",
-    "on-click": "kitty --class floating-term nmtui"
+    "on-click": "~/.config/hypr/scripts/menu-wifi.py"
   },
   "battery": {
     "states": {

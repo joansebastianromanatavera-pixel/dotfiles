@@ -1,0 +1,11 @@
+#!/bin/sh
+# Permite el sueño profundo quitando el Ethernet Realtek al suspender (si no hay cable).
+# Desactivar: ethernet on  (crea /etc/ethernet-activo)
+[ -f /etc/ethernet-activo ] && exit 0
+DEV=/sys/bus/pci/devices/0000:02:00.0
+if [ "$1" = pre ] && [ -e "$DEV" ]; then
+  IF=$(ls "$DEV/net" 2>/dev/null | head -1)
+  if [ -z "$IF" ] || [ "$(cat /sys/class/net/$IF/carrier 2>/dev/null)" != "1" ]; then
+    echo 1 > "$DEV/remove"
+  fi
+fi

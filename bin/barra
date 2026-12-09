@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+M=~/.config/waybar/modo
+case "$1" in
+  mac) echo mac > $M ;;
+  normal) rm -f $M ;;
+  *) if [ -f $M ]; then rm -f $M; else echo mac > $M; fi ;;
+esac
+pkill -x waybar; sleep 0.4
+setsid -f ~/.config/hypr/scripts/waybar-inicio.sh >/dev/null 2>&1
+echo "Barra activa: $(cat $M 2>/dev/null || echo normal)"

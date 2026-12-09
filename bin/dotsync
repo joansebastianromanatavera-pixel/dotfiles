@@ -16,13 +16,14 @@ cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
 cp -f ~/.zshrc $D/home/ 2>/dev/null || true
 
 # --- Comandos propios (hyset, dotsync, watts, actualizar...)
-for b in hyset dotsync watts actualizar actualizar-hyprland; do
+for b in hyset dotsync watts actualizar actualizar-hyprland barra teclado teclado-sonido.py revisar ethernet; do
   [ -f ~/.local/bin/$b ] && cp -f ~/.local/bin/$b $D/bin/
 done
 
 # --- Sonidos, servicios de usuario, autoarranque, Firefox
 rsync -a --delete ~/.local/share/sounds/hypr/ $D/sounds/ 2>/dev/null || true
-cp -f ~/.config/systemd/user/dotsync.{service,timer} $D/systemd-user/ 2>/dev/null || true
+mkdir -p $D/sounds-teclado && rsync -a --delete ~/.local/share/sounds/teclado/ $D/sounds-teclado/ 2>/dev/null || true
+cp -f ~/.config/systemd/user/{dotsync.service,dotsync.timer,teclado-sonido.service} $D/systemd-user/ 2>/dev/null || true
 cp -f ~/.config/autostart/gnome-normal.desktop $D/autostart/ 2>/dev/null || true
 for P in ~/.config/mozilla/firefox/*.default* ~/.mozilla/firefox/*.default*; do
   [ -f "$P/user.js" ] && cp -f "$P/user.js" $D/firefox/user.js && break
@@ -42,7 +43,11 @@ for f in \
   /etc/default/grub-btrfs/config \
   /etc/tuned/ppd.conf \
   /etc/gdm/custom.conf \
-  /etc/pam.d/hyprlock; do
+  /etc/pam.d/hyprlock \
+  /usr/lib/systemd/system-sleep/ethernet-s0ix \
+  /usr/local/bin/ahorro-energia.sh \
+  /etc/systemd/system/ahorro-energia.service \
+  /etc/dracut.conf.d/nvme-ahci.conf; do
   [ -f "$f" ] && mkdir -p "$S$(dirname $f)" && cp -f "$f" "$S$f"
 done
 sudo -n snapper -c root get-config 2>/dev/null > $S/snapper-root.txt || true

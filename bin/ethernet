@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# ethernet on  → el cable funciona siempre (menos ahorro al suspender). Requiere reiniciar.
+# ethernet off → máximo ahorro al suspender (el cable se apaga al suspender).
+case "$1" in
+  on)  sudo touch /etc/ethernet-activo; echo "Ethernet activado. Reinicia para usar el cable: sudo reboot" ;;
+  off) sudo rm -f /etc/ethernet-activo; echo "Ahorro activado: el Ethernet se apaga al suspender" ;;
+  *)   [ -f /etc/ethernet-activo ] && echo "Ethernet: on (cable siempre disponible)" || echo "Ethernet: off (máximo ahorro)" ;;
+esac

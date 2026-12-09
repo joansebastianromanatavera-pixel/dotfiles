@@ -1,0 +1,8 @@
+[Unit]
+Description=Ajustes de ahorro de energía
+After=multi-user.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ahorro-energia.sh
+[Install]
+WantedBy=multi-user.target

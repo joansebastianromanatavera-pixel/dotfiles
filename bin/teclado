@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# teclado on | off | vol 0.30
+case "$1" in
+  off) touch ~/.config/teclado-off; echo "Sonido de teclado: apagado" ;;
+  on)  rm -f ~/.config/teclado-off; echo "Sonido de teclado: encendido" ;;
+  vol) mkdir -p ~/.config/systemd/user/teclado-sonido.service.d
+       printf '[Service]\nEnvironment=TECLADO_VOL=%s\n' "$2" > ~/.config/systemd/user/teclado-sonido.service.d/vol.conf
+       systemctl --user daemon-reload; systemctl --user restart teclado-sonido; echo "Volumen del teclado: $2" ;;
+  *) [ -f ~/.config/teclado-off ] && "$0" on || "$0" off ;;
+esac

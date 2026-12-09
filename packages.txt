@@ -1,5 +1,6 @@
 aajohan-comfortaa-fonts
 acl
+acpica-tools
 adobe-source-code-pro-fonts
 adw-gtk3-theme
 alsa-sof-firmware
@@ -271,11 +272,13 @@ NetworkManager-openconnect-gnome
 NetworkManager-openvpn-gnome
 NetworkManager-ppp
 NetworkManager-ssh-gnome
+NetworkManager-tui
 NetworkManager-wifi
 NetworkManager-wwan
 nfs-utils
 ninja-build
 nmap-ncat
+nm-connection-editor
 nodejs
 nodejs22-npm
 nss-mdns
@@ -289,7 +292,6 @@ openssh-clients
 openssh-server
 open-vm-tools-desktop
 orca
-PackageKit-command-not-found
 PackageKit-gstreamer-plugin
 PackageKit-gtk3-module
 pam_afs_session
