@@ -121,10 +121,8 @@
   "custom/power": {
     "format": "<span font_desc=\"Symbols Nerd Font 12.5\" rise=\"-154\">󰐥</span>",
     "tooltip-format": "Apagar, reiniciar, suspender",
-    "menu": "on-click",
-    "menu-file": "/home/sebastian/.config/waybar/power_menu.xml",
-    "menu-actions": { "lock": "/home/sebastian/.config/hypr/scripts/powermenu.sh lock", "suspend": "/home/sebastian/.config/hypr/scripts/powermenu.sh suspend", "logout": "/home/sebastian/.config/hypr/scripts/powermenu.sh logout", "reboot": "/home/sebastian/.config/hypr/scripts/powermenu.sh reboot", "shutdown": "/home/sebastian/.config/hypr/scripts/powermenu.sh shutdown" },
     "align": 0.5,
-    "justify": "center"
+    "justify": "center",
+    "on-click": "~/.config/hypr/scripts/menu-apagar.sh"
   }
 }

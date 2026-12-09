@@ -182,9 +182,11 @@ hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 
 -- Pantallas: portátil a la izquierda, HDMI a la derecha (sin recalcular al conectar)
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1 })
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1.090909 })
 hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })
 
 -- Color neutro detrás de todo (se ve en las transiciones en lugar de negro)
 hl.config({ misc = { background_color = 0xff000000 } })
 hl.layer_rule({ name = "blur-waybar-menu", match = { namespace = "waybar" }, blur = true, blur_popups = true, ignore_alpha = 0.1 })
+hl.layer_rule({ name = "blur-menu-apagar", match = { namespace = "menu-apagar" }, blur = true, ignore_alpha = 0.3 })
+hl.config({ xwayland = { force_zero_scaling = true } })

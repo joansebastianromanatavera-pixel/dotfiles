@@ -56,7 +56,6 @@ hl.bind("ALT + Print",             hl.dsp.exec_cmd(s .. "screenshot.sh window"))
 -- Fondos, portapapeles, sistema
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(s .. "wallpaper.sh"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(s .. "wallpaper.sh random"))
-hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("~/.config/hypr/scripts/lock.sh"))
 hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd(s .. "powermenu.sh"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload && pkill waybar; waybar & disown"))
@@ -79,3 +78,4 @@ hl.bind("SUPER + H",         hl.dsp.window.move({ workspace = "special:minimized
 hl.bind("SUPER + SHIFT + H", hl.dsp.workspace.toggle_special("minimized"))
 hl.bind("SUPER + K", hl.dsp.exec_cmd("~/.config/hypr/scripts/atajos.sh"))
 hl.bind("F8", hl.dsp.exec_cmd("~/.config/hypr/scripts/silencio.sh"))
+hl.bind("SUPER + N", hl.dsp.exec_cmd("~/.config/hypr/scripts/menu-apagar.sh"))

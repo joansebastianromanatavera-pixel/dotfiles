@@ -53,3 +53,15 @@ entry, #input, #input:focus, #input:hover, #input:backdrop {
 }
 #input text, entry text { caret-color: #ffffff; }
 #input selection { background-color: rgba(255, 255, 255, 0.25); }
+
+/* tamaño fijo: seleccionar solo cambia el fondo */
+flowboxchild, flowboxchild:selected, flowboxchild:focus, flowboxchild:hover,
+flowboxchild:selected:focus {
+  padding: 0; margin: 0; border: none; outline: none; box-shadow: none;
+  background-color: transparent; min-height: 0;
+}
+#entry, #entry:selected, #entry:focus, #entry:hover {
+  padding: 8px 10px; margin: 0; border: none; outline: none; box-shadow: none;
+  border-radius: 10px; min-height: 0;
+}
+flowboxchild:selected #entry { background-color: rgba(255, 255, 255, 0.12); }

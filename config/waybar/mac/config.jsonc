@@ -101,20 +101,11 @@
   "custom/power": {
     "format": "<span font_desc=\"Symbols Nerd Font 12\" rise=\"-57\"></span>",
     "tooltip-format": "Apagar, reiniciar, suspender",
-    "menu": "on-click",
-    "menu-file": "/home/sebastian/.config/waybar/power_menu.xml",
-    "menu-actions": {
-      "lock": "/home/sebastian/.config/hypr/scripts/powermenu.sh lock",
-      "suspend": "/home/sebastian/.config/hypr/scripts/powermenu.sh suspend",
-      "logout": "/home/sebastian/.config/hypr/scripts/powermenu.sh logout",
-      "reboot": "/home/sebastian/.config/hypr/scripts/powermenu.sh reboot",
-      "shutdown": "/home/sebastian/.config/hypr/scripts/powermenu.sh shutdown"
-    }
+    "on-click": "~/.config/hypr/scripts/menu-apagar.sh"
   },
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
-    "tooltip": false,
-    "on-click": "swaync-client -t -sw"
+    "tooltip": false
   },
   "custom/silencio": {
     "exec": "[ -f \"$XDG_RUNTIME_DIR/modo-silencio\" ] && echo '<span font_desc=\"Symbols Nerd Font 13.5\" rise=\"-518\"></span>' || echo ''",
