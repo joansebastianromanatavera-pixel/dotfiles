@@ -182,7 +182,7 @@ hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 
 -- Pantallas: portátil a la izquierda, HDMI a la derecha (sin recalcular al conectar)
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1.090909 })
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1 })
 hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })
 
 -- Color neutro detrás de todo (se ve en las transiciones en lugar de negro)
@@ -194,3 +194,4 @@ hl.layer_rule({ name = "blur-menu-wifi", match = { namespace = "menu-wifi" }, bl
 hl.layer_rule({ name = "blur-menu-bluetooth", match = { namespace = "menu-bluetooth" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-menu-audio", match = { namespace = "menu-audio" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-menu-bateria", match = { namespace = "menu-bateria" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ name = "blur-osd", match = { namespace = "osd" }, blur = true, ignore_alpha = 0.3 })

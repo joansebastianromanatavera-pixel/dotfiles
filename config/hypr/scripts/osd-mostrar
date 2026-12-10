@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Uso: osd-mostrar vol 68 | mute | brillo 18 | silencio on | silencio off
+F="$XDG_RUNTIME_DIR/osd.fifo"
+if [ ! -p "$F" ] || ! pgrep -f osd-daemon.py >/dev/null; then
+  rm -f "$XDG_RUNTIME_DIR/osd-daemon.pid"
+  setsid -f ~/.config/hypr/scripts/osd-daemon.py >/dev/null 2>&1
+  for i in $(seq 40); do [ -p "$F" ] && pgrep -f osd-daemon.py >/dev/null && break; sleep 0.05; done
+  sleep 0.15
+fi
+timeout 1 bash -c "echo '$*' > '$F'" 2>/dev/null

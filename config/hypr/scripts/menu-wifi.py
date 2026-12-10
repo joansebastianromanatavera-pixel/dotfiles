@@ -91,9 +91,9 @@ GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.EXCLUSIVE)
 caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 caja.set_name("caja"); caja.set_size_request(300, -1)
 caja.set_halign(Gtk.Align.END); caja.set_valign(Gtk.Align.START)
-caja.set_margin_top(38); caja.set_margin_end(10)
+caja.set_margin_top(34); caja.set_margin_end(12)
 
-cab = Gtk.Box(spacing=8); cab.set_margin_start(8); cab.set_margin_end(6); cab.set_margin_top(4)
+cab = Gtk.Box(spacing=8); cab.set_margin_start(8); cab.set_margin_end(12); cab.set_margin_top(34)
 tit = Gtk.Label(label="Wi-Fi", xalign=0); tit.get_style_context().add_class("titulo")
 interruptor = Gtk.Switch(); interruptor.set_valign(Gtk.Align.CENTER)
 cab.pack_start(tit, True, True, 0); cab.pack_end(interruptor, False, False, 0)
@@ -168,7 +168,7 @@ def conectar(r, clave, cont, msg):
 
 def pedir_clave(r, cont, msg):
     e = Gtk.Entry(); e.set_visibility(False); e.set_placeholder_text("Contraseña")
-    e.set_margin_start(8); e.set_margin_end(8)
+    e.set_margin_start(8); e.set_margin_end(12)
     e.connect("activate", lambda _e: conectar(r, e.get_text(), cont, msg))
     cont.entrada = e; cont.pack_start(e, False, False, 0); cont.reorder_child(msg, -1)
     e.show(); e.grab_focus()

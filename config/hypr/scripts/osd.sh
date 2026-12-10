@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+notify-send(){ local v="" t=""; for a in "$@"; do case "$a" in int:value:*) v="${a#int:value:}";; -*|string:*|int:*) ;; *) t="$a";; esac; done
+  case "$t" in *[Vv]olumen*) ~/.config/hypr/scripts/osd-mostrar vol "$v";; *[Bb]rillo*) ~/.config/hypr/scripts/osd-mostrar brillo "$v";; *[Ss]ilencio*) ~/.config/hypr/scripts/osd-mostrar mute;; *) command notify-send "$@";; esac; }
 pw-play(){ [ -f "$XDG_RUNTIME_DIR/modo-silencio" ] || command pw-play "$@"; }
 paplay(){ [ -f "$XDG_RUNTIME_DIR/modo-silencio" ] || command paplay "$@"; }
 # Uso: osd.sh vol-up | vol-down | mute | bri-up | bri-down

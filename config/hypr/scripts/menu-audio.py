@@ -98,13 +98,13 @@ GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.EXCLUSIVE)
 caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 caja.set_name("caja"); caja.set_size_request(300, -1)
 caja.set_halign(Gtk.Align.END); caja.set_valign(Gtk.Align.START)
-caja.set_margin_top(38); caja.set_margin_end(10)
+caja.set_margin_top(34); caja.set_margin_end(12)
 
 tit = Gtk.Label(label="Sonido", xalign=0); tit.get_style_context().add_class("titulo")
-tit.set_margin_start(8); tit.set_margin_top(4); tit.set_margin_bottom(4)
+tit.set_margin_start(8); tit.set_margin_top(34); tit.set_margin_bottom(4)
 caja.pack_start(tit, False, False, 0)
 
-fila_vol = Gtk.Box(spacing=8); fila_vol.set_margin_start(4); fila_vol.set_margin_end(8)
+fila_vol = Gtk.Box(spacing=8); fila_vol.set_margin_start(4); fila_vol.set_margin_end(12)
 boton_mute = Gtk.Button(); boton_mute.get_style_context().add_class("redondo")
 icono_vol = Gtk.Label(); icono_vol.get_style_context().add_class("icono"); boton_mute.add(icono_vol)
 escala = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 1)
@@ -149,7 +149,7 @@ boton_mute.connect("clicked", alternar_mute)
 
 def seccion(t):
     l = Gtk.Label(label=t, xalign=0); l.get_style_context().add_class("seccion")
-    l.set_margin_start(10); l.set_margin_top(4); l.set_margin_bottom(2); return l
+    l.set_margin_start(10); l.set_margin_top(34); l.set_margin_bottom(2); return l
 
 def fila(d, tipo):
     b = Gtk.Button()

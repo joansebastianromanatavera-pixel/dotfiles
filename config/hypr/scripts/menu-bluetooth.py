@@ -94,9 +94,9 @@ GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.EXCLUSIVE)
 caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 caja.set_name("caja"); caja.set_size_request(300, -1)
 caja.set_halign(Gtk.Align.END); caja.set_valign(Gtk.Align.START)
-caja.set_margin_top(38); caja.set_margin_end(10)
+caja.set_margin_top(34); caja.set_margin_end(12)
 
-cab = Gtk.Box(spacing=8); cab.set_margin_start(8); cab.set_margin_end(6); cab.set_margin_top(4)
+cab = Gtk.Box(spacing=8); cab.set_margin_start(8); cab.set_margin_end(12); cab.set_margin_top(34)
 tit = Gtk.Label(label="Bluetooth", xalign=0); tit.get_style_context().add_class("titulo")
 interruptor = Gtk.Switch(); interruptor.set_valign(Gtk.Align.CENTER)
 cab.pack_start(tit, True, True, 0); cab.pack_end(interruptor, False, False, 0)
@@ -130,7 +130,7 @@ def limpiar():
 
 def seccion(texto):
     l = Gtk.Label(label=texto, xalign=0); l.get_style_context().add_class("seccion")
-    l.set_margin_start(10); l.set_margin_top(4); l.set_margin_bottom(2); return l
+    l.set_margin_start(10); l.set_margin_top(34); l.set_margin_bottom(2); return l
 
 def pintar(disp):
     limpiar()

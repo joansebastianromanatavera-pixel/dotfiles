@@ -54,7 +54,7 @@ GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.EXCLUSIVE)
 caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
 caja.set_name("caja"); caja.set_size_request(230, -1)
 caja.set_halign(Gtk.Align.END); caja.set_valign(Gtk.Align.START)
-caja.set_margin_top(38); caja.set_margin_end(10)
+caja.set_margin_top(34); caja.set_margin_end(12)
 primero = None
 for icono, texto, accion in OPC:
     fila = Gtk.Box(spacing=12)
