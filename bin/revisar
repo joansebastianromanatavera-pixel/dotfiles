@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-R=~/revision.txt
+R=~/Documents/diagnosticos/revision.txt; mkdir -p "${R%/*}"
 s(){ echo -e "\n===== $1"; }
 {
 echo "Revisión $(date '+%F %T')"

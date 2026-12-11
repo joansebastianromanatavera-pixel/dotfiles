@@ -196,3 +196,6 @@ hl.layer_rule({ name = "blur-menu-audio", match = { namespace = "menu-audio" }, 
 hl.layer_rule({ name = "blur-menu-bateria", match = { namespace = "menu-bateria" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-osd", match = { namespace = "osd" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-subtitulos", match = { namespace = "subtitulos" }, blur = true, ignore_alpha = 0.3 })
+
+-- Isla del asistente: difumina solo la isla, no el espacio transparente que la rodea
+hl.layer_rule({ name = "isla-suave", match = { namespace = "^(osd|subtitulos)$" }, blur = true, ignore_alpha = 0.5 })

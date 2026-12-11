@@ -6,11 +6,17 @@ R="$XDG_RUNTIME_DIR"; W="$R/asistente.wav"; PIDF="$R/asistente-rec.pid"; PENS="$
 S=~/.config/hypr/scripts; O=$S/osd-mostrar; A=~/.local/share/asistente
 # Palabras en inglés que debe reconocer tal cual (puedes añadir las tuyas)
 VOCAB="Hablo en español y uso palabras de programación en inglés: Python, JavaScript, TypeScript, React, Node, HTML, CSS, Linux, Fedora, Hyprland, Waybar, GitHub, Git, commit, push, pull request, merge, branch, bug, debug, deploy, frontend, backend, script, function, array, string, API, endpoint, framework, Claude Code."
+es_tarea(){   # ¿suena a trabajo de código o algo exigente?
+  local n; n=$(echo "$1" | wc -w)
+  [ "$n" -gt 30 ] && return 0
+  echo "$1" | grep -qiE 'c[oó]digo|archivo|carpeta|script|programa|funci[oó]n|error|bug|arregla|corrige|crea|cr[eé]ame|haz |hazme|escribe|instala|configura|revisa|analiza|compila|commit|github|p[aá]gina|proyecto|terminal|comando|python|javascript|react|html|css|base de datos|investiga|compara|explica.*(detalle|paso)|planea|organiza|clase|documento|informe|presentaci'
+}
 vivo(){ [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
 pensando(){ [ -n "$(find "$PENS" -mmin -3 2>/dev/null)" ]; }
 
 procesar(){
   BP=; touch "$PENS"; trap 'rm -f "$PENS"; [ -n "$BP" ] && kill $BP 2>/dev/null' EXIT
+  [ -f "$A/sonidos/envio.wav" ] && pw-play --volume 0.45 "$A/sonidos/envio.wav" >/dev/null 2>&1 &
   $O pensando
   TXT=$("$A/whisper-cli" -m "$A/modelo.bin" -l es -nt -np -t 4 --prompt "$VOCAB" -f "$1" 2>/dev/null \
         | tr '\n' ' ' | sed 's/\[[^]]*\]//g; s/([^)]*)//g; s/^ *//; s/ *$//')
@@ -31,7 +37,10 @@ except Exception: pass' 2>/dev/null)
 [Contexto automático. Úsalo solo si mi petición se refiere a lo que estoy viendo: ventana activa \"$CLS\", título \"$TIT\". Captura de esa ventana: $IMG]"
   SEGUIR=--continue                                  # "Claude, nueva conversación" empieza de cero
   echo "$TXT" | grep -qi "nueva conversaci" && SEGUIR=
-  cd ~/asistente && claude -p $SEGUIR --permission-mode auto --add-dir "$HOME" -- "$P" > "$R/asistente-respuesta.txt" 2>&1 &
+  # Preguntas simples → modelo rápido (Haiku). Código o tareas exigentes → Opus.
+  if es_tarea "$TXT"; then MOD="--model opus"; else MOD="--model haiku --effort low"; fi
+  pedir(){ cd ~/asistente && claude -p $SEGUIR $1 --permission-mode auto --add-dir "$HOME" -- "$P" > "$R/asistente-respuesta.txt" 2>&1; }
+  { pedir "$MOD" || { [ "$MOD" != "--model opus" ] && pedir ""; }; } &
   CP=$!; N=0
   while kill -0 $CP 2>/dev/null; do                  # tareas largas: la isla se achica a "borde de luz"
     touch "$PENS"; sleep 1; N=$((N+1)); if [ $N -eq 6 ]; then                            # en segundo plano: solo el borde de luz

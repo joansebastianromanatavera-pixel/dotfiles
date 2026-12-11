@@ -106,7 +106,7 @@
     "on-click": "~/.config/hypr/scripts/menu-apagar.sh"
   },
   "clock": {
-    "format": "{:%a %d %b  %H:%M}",
+    "format": "{:%a %d %b  %I:%M %p}",
     "tooltip": false
   },
   "custom/silencio": {

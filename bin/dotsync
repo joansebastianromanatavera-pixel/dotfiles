@@ -6,7 +6,7 @@ EX=(--exclude '*.bak*' --exclude '.wallpaper' --exclude 'cache' --exclude 'Cache
 mkdir -p $D/{config,home,bin,sounds,systemd-user,autostart,firefox,system,wallpapers}
 
 # --- Configuración de usuario
-for c in hypr waybar wofi swaync kitty mako waypaper gtk-3.0 gtk-4.0 fontconfig; do
+for c in hypr waybar wofi swaync kitty mako waypaper gtk-3.0 gtk-4.0 fontconfig pipewire; do
   [ -d ~/.config/$c ] && rsync -a --delete "${EX[@]}" ~/.config/$c/ $D/config/$c/
 done
 mkdir -p $D/config/VSCodium/User

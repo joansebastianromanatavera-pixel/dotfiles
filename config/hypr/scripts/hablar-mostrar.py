@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # Isla arriba al centro con el texto mientras la voz lo lee, con un brillo blanco suave al ritmo de la voz.
 # Uso: hablar-mostrar.py "texto"
-import os, sys, signal, subprocess, threading, wave, time, math, array, json
+import os, sys, signal, subprocess, threading, wave, time, math, array, json, queue, glob
 import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
-from gi.repository import Gtk, Gdk, GLib, GtkLayerShell
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Gtk, Gdk, GLib, GtkLayerShell, Pango, PangoCairo
+import cairo
 
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
 PID = os.path.join(RUN, "claude-voz.pid")
@@ -24,6 +26,8 @@ EDGE = os.path.expanduser("~/.local/bin/edge-tts")
 ASIS = os.path.expanduser("~/.config/hypr/scripts/asistente.sh")
 # Voz principal (en línea) y velocidad. Cambiar aquí si quieres otra.
 VOZ, VELOCIDAD = "es-CO-SalomeNeural", "+10%"
+TONO = "+0Hz"          # más bajo = más cálido (por ejemplo "-4Hz")
+CALIDEZ = False        # True: realza graves y suaviza agudos
 try:
     RAD = int(json.loads(subprocess.run(["hyprctl", "getoption", "decoration:rounding", "-j"],
               capture_output=True, text=True, timeout=2).stdout).get("int", 14))
@@ -58,9 +62,8 @@ panel.set_size_request(560, -1)
 for lado in ("start", "end", "bottom"): getattr(panel, f"set_margin_{lado}")(46)   # espacio para el brillo
 panel.set_margin_top(6)
 quien = Gtk.Label(label="Claude", xalign=0); quien.set_name("quien")
-lbl = Gtk.Label(xalign=0); lbl.set_name("texto"); lbl.set_line_wrap(True); lbl.set_max_width_chars(60)
-lbl.set_use_markup(True)
-panel.pack_start(quien, False, False, 0); panel.pack_start(lbl, False, False, 0)
+area_txt = Gtk.DrawingArea()
+panel.pack_start(quien, False, False, 0); panel.pack_start(area_txt, False, False, 0)
 win.add(panel)
 win.connect("draw", lambda w, cr: dibujar_luz(cr, False) or False)            # halo detrás
 win.connect_after("draw", lambda w, cr: dibujar_luz(cr, True) or False)      # línea fina encima
@@ -69,6 +72,9 @@ palabras = texto.split()
 estado = {"n": 0, "player": None, "cortado": False, "t0": None, "env": [], "nivel": 0.0, "aparece": 0.0, "fin": False, "t_anim": time.monotonic()}
 
 def salir(*_):
+    for f in glob.glob(os.path.join(RUN, "claude-voz-%d-*" % os.getpid())):
+        try: os.remove(f)
+        except OSError: pass
     if estado["player"] and estado["player"].poll() is None: estado["player"].terminate()
     try:
         with open(PID) as f:
@@ -79,15 +85,62 @@ def cortar(*_):
     estado["cortado"] = True; GLib.idle_add(salir)
 signal.signal(signal.SIGTERM, cortar)
 
-def pintar():
-    n = estado["n"]
-    dicho = GLib.markup_escape_text(" ".join(palabras[:n]))
-    resto = GLib.markup_escape_text(" ".join(palabras[n:]))
-    lbl.set_markup(f'{dicho} <span alpha="40%">{resto}</span>' if resto else dicho)
+# ---- Texto que aparece letra por letra, cada una desde desenfocada (estilo Gemini) ----
+FD = Pango.FontDescription("Inter"); FD.set_weight(Pango.Weight.NORMAL); FD.set_absolute_size(15 * Pango.SCALE)
+ANCHO_TXT = 520
+TXT = " ".join(palabras)
+BYTE = []; _b = 0
+for _c in TXT: BYTE.append(_b); _b += len(_c.encode())
+INICIO = []; _p = 0
+for _w in palabras: INICIO.append(_p); _p += len(_w) + 1
+revelada = [None] * len(TXT)
+FUNDIDO = 0.38                        # segundos que tarda cada letra en enfocarse
+_ANILLO = [(math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)) for k in range(8)]
 
-def avanzar():
-    estado["n"] += 1; pintar()
-    return estado["n"] < len(palabras)
+def _capa(cr, texto=None, markup=None):
+    lay = PangoCairo.create_layout(cr); lay.set_font_description(FD)
+    lay.set_width(ANCHO_TXT * Pango.SCALE); lay.set_wrap(Pango.WrapMode.WORD_CHAR)
+    if markup is not None: lay.set_markup(markup, -1)
+    else: lay.set_text(texto, -1)
+    return lay
+
+def dibujar_texto(cr, ahora=None):
+    ahora = ahora or time.monotonic(); n = 0
+    while n < len(TXT) and revelada[n] is not None and ahora - revelada[n] >= FUNDIDO: n += 1
+    esc = GLib.markup_escape_text
+    lay = _capa(cr, markup=esc(TXT[:n]) + '<span alpha="1">' + esc(TXT[n:]) + "</span>")
+    cr.set_source_rgba(0.96, 0.96, 0.97, 1); cr.move_to(0, 0); PangoCairo.show_layout(cr, lay)
+    for i in range(n, len(TXT)):                     # letras que se están enfocando
+        t = revelada[i]
+        if t is None: break
+        if TXT[i] == " ": continue
+        p = min(1.0, (ahora - t) / FUNDIDO); e = 1 - (1 - p) ** 3
+        pos = lay.index_to_pos(BYTE[i]); x, y = pos.x / Pango.SCALE, pos.y / Pango.SCALE
+        letra = _capa(cr, texto=TXT[i]); r = 6.0 * (1 - e)
+        if r < 0.4:
+            cr.set_source_rgba(0.96, 0.96, 0.97, e); cr.move_to(x, y); PangoCairo.show_layout(cr, letra); continue
+        for anillo, peso in ((r, 0.10), (r * 0.5, 0.16)):          # copias alrededor = desenfoque
+            for dx, dy in _ANILLO:
+                cr.set_source_rgba(0.96, 0.96, 0.97, e * peso); cr.move_to(x + dx * anillo, y + dy * anillo)
+                PangoCairo.show_layout(cr, letra)
+        cr.set_source_rgba(0.96, 0.96, 0.97, e * 0.35); cr.move_to(x, y); PangoCairo.show_layout(cr, letra)
+
+def alto_texto():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1); lay = _capa(cairo.Context(s), texto=TXT)
+    return lay.get_pixel_size()[1]
+
+def revelar():
+    tr = estado.get("trozo"); ahora = time.monotonic()
+    if estado["fin"]: hasta = len(TXT)
+    elif tr:
+        c0 = INICIO[tr["ini"]]; fin_w = tr["ini"] + tr["n"]
+        c1 = INICIO[fin_w] if fin_w < len(INICIO) else len(TXT)
+        hasta = min(c1, c0 + int((ahora - tr["t0"]) / max(0.1, tr["dur"]) * (c1 - c0)) + 1)
+    else: hasta = 0
+    for i in range(hasta):
+        if revelada[i] is None: revelada[i] = ahora
+    if any(t is not None and ahora - t < FUNDIDO + 0.05 for t in revelada[max(0, hasta - 40):hasta]) or estado.get("ultimo") != hasta:
+        estado["ultimo"] = hasta; area_txt.queue_draw()
 
 def envolvente(archivo):
     # Volumen de la voz cada 33 ms, de 0 a 1, para que el brillo siga su ritmo.
@@ -171,54 +224,81 @@ def latir():
     estado["fase"] = estado.get("fase", 0.0) + dt * (0.25 + 1.5 * estado["nivel"]) / 2.8   # gira más rápido cuando habla fuerte
     if estado["fin"]: estado["aparece"] = max(0.0, estado["aparece"] - 0.05)
     else: estado["aparece"] = min(1.0, estado["aparece"] + 0.05)
-    win.queue_draw()
+    revelar(); win.queue_draw()
     return True
 
-def iniciar_audio(archivo, dur):
-    paso = max(60, int(dur * 1000 / max(1, len(palabras))))
-    GLib.timeout_add(paso, avanzar)
-    estado["player"] = subprocess.Popen(["pw-play", archivo], stderr=subprocess.DEVNULL)
-    estado["t0"] = time.monotonic()
-    def esperar():
-        if estado["player"].wait() != 0 and archivo.endswith(".mp3") and not estado["cortado"]:
-            estado["player"] = subprocess.Popen(["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", archivo])
-            estado["t0"] = time.monotonic(); estado["player"].wait()
-        if estado["cortado"]: return
-        estado["fin"] = True                               # el brillo se apaga suave
-        if DESDE_VOZ and os.path.exists(ASIS):            # conversación: vuelve a escucharte
-            subprocess.Popen([ASIS, "seguir"], start_new_session=True,
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        GLib.timeout_add(1100, salir)
-    threading.Thread(target=esperar, daemon=True).start()
-    return False
-
-def duracion_mp3(f):
+def duracion_mp3(f, n):
     r = subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", f],
                        capture_output=True, text=True)
     try: return float(r.stdout.strip())
-    except ValueError: return len(palabras) / 2.9                      # estimado si no hay ffprobe
+    except ValueError: return n / 2.9                                   # estimado si no hay ffprobe
 
-def generar():
-    # 1) Voz en línea (Salomé). 2) Si falla o no hay internet, voz local Piper.
-    if os.path.exists(EDGE):
+def trozos():
+    # Primera frase sola (para empezar a hablar rápido), luego bloques más largos.
+    out, cur, ini = [], [], 0
+    for i, p in enumerate(palabras):
+        cur.append(p); largo = len(" ".join(cur)); fin = p[-1:] in ".!?…:;"
+        if (fin and largo >= (25 if not out else 140)) or largo >= 260:
+            out.append((ini, cur)); ini, cur = i + 1, []
+    if cur: out.append((ini, cur))
+    return out
+
+estado["edge"] = os.path.exists(EDGE)
+def sintetizar(txt, i):
+    base = os.path.join(RUN, "claude-voz-%d-%d" % (os.getpid(), i))
+    if estado["edge"]:
         try:
-            r = subprocess.run([EDGE, "--voice", VOZ, f"--rate={VELOCIDAD}", "--text", texto, "--write-media", MP3],
+            r = subprocess.run([EDGE, "--voice", VOZ, f"--rate={VELOCIDAD}", f"--pitch={TONO}", "--text", txt, "--write-media", base + ".mp3"],
                                capture_output=True, timeout=15)
-            if r.returncode == 0 and os.path.getsize(MP3) > 0:
-                estado["env"] = envolvente(MP3)
-                GLib.idle_add(iniciar_audio, MP3, duracion_mp3(MP3)); return
+            if r.returncode == 0 and CALIDEZ:
+                c = subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-i", base + ".mp3", "-af", "bass=g=4:f=180,treble=g=-4:f=5000",
+                                    base + "c.mp3"], capture_output=True)
+                if c.returncode == 0: os.replace(base + "c.mp3", base + ".mp3")
+            if r.returncode == 0 and os.path.getsize(base + ".mp3") > 0: return base + ".mp3", duracion_mp3(base + ".mp3", len(txt.split()))
         except (subprocess.TimeoutExpired, OSError): pass
-    r = subprocess.run([f"{P}/piper/piper", "--model", f"{P}/voz.onnx", "--output_file", WAV],
-                       input=texto, text=True, capture_output=True)
-    if r.returncode != 0 or not os.path.exists(WAV): GLib.idle_add(salir); return
-    with wave.open(WAV) as w: dur = w.getnframes() / w.getframerate()
-    estado["env"] = envolvente(WAV)
-    GLib.idle_add(iniciar_audio, WAV, dur)
+        estado["edge"] = False                                           # sin internet: voz local
+    try:
+        r = subprocess.run([f"{P}/piper/piper", "--model", f"{P}/voz.onnx", "--output_file", base + ".wav"],
+                           input=txt, text=True, capture_output=True)
+    except OSError: return None, 0
+    if r.returncode != 0 or not os.path.exists(base + ".wav"): return None, 0
+    with wave.open(base + ".wav") as w: return base + ".wav", w.getnframes() / w.getframerate()
 
-pintar(); latir(); win.show_all()
+cola = queue.Queue()
+def generar():
+    try:
+        for k, (ini, ps) in enumerate(trozos()):
+            if estado["cortado"]: break
+            f, d = sintetizar(" ".join(ps), k)
+            if f: cola.put((ini, len(ps), f, d, envolvente(f)))
+    finally: cola.put(None)                                  # pase lo que pase, la isla se cierra
+
+def reproducir():
+    while not estado["cortado"]:
+        item = cola.get()
+        if item is None: break
+        ini, n, f, d, env = item
+        estado["env"] = env; estado["t0"] = time.monotonic()
+        estado["trozo"] = {"ini": ini, "n": n, "dur": d, "t0": estado["t0"]}
+        estado["player"] = subprocess.Popen(["pw-play", f], stderr=subprocess.DEVNULL)
+        if estado["player"].wait() != 0 and f.endswith(".mp3") and not estado["cortado"]:
+            estado["player"] = subprocess.Popen(["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", f])
+            estado["t0"] = estado["trozo"]["t0"] = time.monotonic(); estado["player"].wait()
+        try: os.remove(f)
+        except OSError: pass
+    if estado["cortado"]: return
+    estado["fin"] = True                                    # muestra todo y el brillo se apaga suave
+    if DESDE_VOZ:                                       # tu turno: 1,5 s para contestar sin decir "Claude"
+        open(os.path.join(RUN, "asistente-turno"), "w").close()
+    GLib.timeout_add(1400, salir)
+
+area_txt.set_size_request(ANCHO_TXT, alto_texto())
+area_txt.connect("draw", lambda w, cr: dibujar_texto(cr) or False)
+latir(); win.show_all()
 try:                                     # que los clics atraviesen la isla
     import cairo; win.input_shape_combine_region(cairo.Region())
 except Exception: pass
 GLib.timeout_add(33, latir)
 threading.Thread(target=generar, daemon=True).start()
+threading.Thread(target=reproducir, daemon=True).start()
 Gtk.main()
