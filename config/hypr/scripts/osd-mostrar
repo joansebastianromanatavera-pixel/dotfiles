@@ -7,4 +7,4 @@ if [ ! -p "$F" ] || ! pgrep -f osd-daemon.py >/dev/null; then
   for i in $(seq 40); do [ -p "$F" ] && pgrep -f osd-daemon.py >/dev/null && break; sleep 0.05; done
   sleep 0.15
 fi
-timeout 3 bash -c "echo '$*' > '$F'" 2>/dev/null
+printf "%s\n" "$*" | timeout 3 tee "$F" >/dev/null 2>&1

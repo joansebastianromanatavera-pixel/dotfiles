@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Asistente por voz.  (tecla) escucha hasta que dejas de hablar; tocar otra vez = enviar ya.
+#   seguir: vuelve a escuchar cuando ella termina.   procesar ARCHIVO.wav: se lo pasa a Claude.
+export PATH="$HOME/.local/bin:$PATH"
+R="$XDG_RUNTIME_DIR"; W="$R/asistente.wav"; PIDF="$R/asistente-rec.pid"; PENS="$R/asistente-pensando"
+S=~/.config/hypr/scripts; O=$S/osd-mostrar; A=~/.local/share/asistente
+# Palabras en inglés que debe reconocer tal cual (puedes añadir las tuyas)
+VOCAB="Hablo en español y uso palabras de programación en inglés: Python, JavaScript, TypeScript, React, Node, HTML, CSS, Linux, Fedora, Hyprland, Waybar, GitHub, Git, commit, push, pull request, merge, branch, bug, debug, deploy, frontend, backend, script, function, array, string, API, endpoint, framework, Claude Code."
+vivo(){ [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+pensando(){ [ -n "$(find "$PENS" -mmin -3 2>/dev/null)" ]; }
+
+procesar(){
+  BP=; touch "$PENS"; trap 'rm -f "$PENS"; [ -n "$BP" ] && kill $BP 2>/dev/null' EXIT
+  $O pensando
+  TXT=$("$A/whisper-cli" -m "$A/modelo.bin" -l es -nt -np -t 4 --prompt "$VOCAB" -f "$1" 2>/dev/null \
+        | tr '\n' ' ' | sed 's/\[[^]]*\]//g; s/([^)]*)//g; s/^ *//; s/ *$//')
+  if [ ${#TXT} -lt 3 ]; then $O aviso "No te escuché"; exit 0; fi
+  $O pensando "$TXT"
+  J=$(hyprctl activewindow -j 2>/dev/null)
+  read -r CLS GEO <<< "$(echo "$J" | python3 -c 'import json,sys
+try:
+  d=json.load(sys.stdin); x,y=d["at"]; w,h=d["size"]; print(d.get("class","-").replace(" ","_"), f"{x},{y} {w}x{h}")
+except Exception: print("- -")' 2>/dev/null)"
+  TIT=$(echo "$J" | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("title",""))
+except Exception: pass' 2>/dev/null)
+  IMG="$R/asistente-pantalla.png"
+  { [ "$GEO" != "-" ] && grim -g "$GEO" "$IMG"; } 2>/dev/null || grim "$IMG" 2>/dev/null
+  P="$TXT
+
+[Contexto automático. Úsalo solo si mi petición se refiere a lo que estoy viendo: ventana activa \"$CLS\", título \"$TIT\". Captura de esa ventana: $IMG]"
+  SEGUIR=--continue                                  # "Claude, nueva conversación" empieza de cero
+  echo "$TXT" | grep -qi "nueva conversaci" && SEGUIR=
+  cd ~/asistente && claude -p $SEGUIR --permission-mode auto --add-dir "$HOME" -- "$P" > "$R/asistente-respuesta.txt" 2>&1 &
+  CP=$!; N=0
+  while kill -0 $CP 2>/dev/null; do                  # tareas largas: la isla se achica a "borde de luz"
+    touch "$PENS"; sleep 1; N=$((N+1)); if [ $N -eq 6 ]; then                            # en segundo plano: solo el borde de luz
+      $O ocultar; python3 $S/borde-claude.py >/dev/null 2>&1 & BP=$!
+    fi
+  done
+  wait $CP; RC=$?; [ -n "$BP" ] && kill $BP 2>/dev/null; BP=
+  [ $RC -eq 0 ] || { $O aviso "Claude no pudo responder"; exit 1; }
+  $O ocultar
+}
+grabar(){
+  voz callar 2>/dev/null
+  $O escuchando
+  python3 "$A/escuchar.py" "$W" "$1" & echo $! > "$PIDF"; wait $!; rc=$?; rm -f "$PIDF"
+  [ $rc -eq 0 ] || { $O ocultar; exit 0; }
+  procesar "$W"
+}
+case "$1" in
+  procesar) procesar "$2" ;;
+  seguir) exit 0 ;;          # ya no escucha sola: solo con "Claude"
+  *) if vivo; then kill -INT "$(cat "$PIDF")"; elif ! pensando; then grabar 8; fi ;;
+esac

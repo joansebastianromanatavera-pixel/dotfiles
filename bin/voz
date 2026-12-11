@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# voz on | off  → Claude habla o no.   voz callar → detiene lo que está diciendo
+PIDF="$XDG_RUNTIME_DIR/claude-voz.pid"
+callar(){ [ -f "$PIDF" ] && kill "$(cat "$PIDF")" 2>/dev/null; true; }
+case "$1" in
+  off) touch ~/.config/claude-voz-off; callar; echo "Voz de Claude: apagada" ;;
+  on)  rm -f ~/.config/claude-voz-off; echo "Voz de Claude: encendida" ;;
+  callar) callar ;;
+  *) [ -f ~/.config/claude-voz-off ] && echo "Voz: apagada" || echo "Voz: encendida" ;;
+esac

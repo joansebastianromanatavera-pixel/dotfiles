@@ -10,7 +10,8 @@
     "hyprland/window"
   ],
   "modules-center": [],
-  "modules-right": [
+  "custom/mic": { "exec": "~/.config/hypr/scripts/mic-estado.sh", "return-type": "json", "interval": 5, "signal": 9, "on-click": "~/.config/hypr/scripts/mic.sh" },
+  "modules-right": [ "custom/mic",
     "custom/silencio",
     "bluetooth",
     "pulseaudio",

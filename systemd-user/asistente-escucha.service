@@ -1,0 +1,12 @@
+[Unit]
+Description=Asistente: escucha la palabra "Claude"
+After=pipewire-pulse.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/asistente/despertar.py
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -16,7 +16,7 @@ cp -f ~/.config/starship.toml $D/config/ 2>/dev/null || true
 cp -f ~/.zshrc $D/home/ 2>/dev/null || true
 
 # --- Comandos propios (hyset, dotsync, watts, actualizar...)
-for b in hyset dotsync watts actualizar actualizar-hyprland barra teclado teclado-sonido.py revisar ethernet ahorro-auto; do
+for b in hyset dotsync watts actualizar actualizar-hyprland barra teclado teclado-sonido.py revisar ethernet ahorro-auto voz escucha; do
   [ -f ~/.local/bin/$b ] && cp -f ~/.local/bin/$b $D/bin/
 done
 
@@ -29,6 +29,15 @@ for P in ~/.config/mozilla/firefox/*.default* ~/.mozilla/firefox/*.default*; do
   [ -f "$P/user.js" ] && cp -f "$P/user.js" $D/firefox/user.js && break
 done
 rsync -a "$(xdg-user-dir PICTURES)/Wallpapers/" $D/wallpapers/ 2>/dev/null || true
+
+# --- Asistente de voz (Claude): código e instrucciones; los modelos y whisper se descargan de nuevo
+mkdir -p $D/asistente/{programa,carpeta,claude/hooks}
+cp -f ~/.local/share/asistente/*.py $D/asistente/programa/ 2>/dev/null || true
+cp -f ~/asistente/CLAUDE.md $D/asistente/carpeta/ 2>/dev/null || true
+cp -f ~/.claude/hooks/hablar.py $D/asistente/claude/hooks/ 2>/dev/null || true
+grep -qiE '"[A-Z_]*(KEY|TOKEN|SECRET)[A-Z_]*"' ~/.claude/settings.json 2>/dev/null \
+  || cp -f ~/.claude/settings.json $D/asistente/claude/ 2>/dev/null || true
+cp -f ~/.config/systemd/user/asistente-escucha.service $D/systemd-user/ 2>/dev/null || true
 
 # --- Archivos del sistema (/etc) que configuramos
 S=$D/system

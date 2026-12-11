@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# escucha on | off  → la palabra "Claude" activa (o no) el asistente.   Sin nada: dice cómo está.
+case "$1" in
+  on)  systemctl --user enable --now asistente-escucha.service && echo "Escuchando \"Claude\": encendido" ;;
+  off) systemctl --user disable --now asistente-escucha.service && echo "Escuchando \"Claude\": apagado" ;;
+  *)   systemctl --user is-active --quiet asistente-escucha.service && echo "Escucha: encendida" || echo "Escucha: apagada" ;;
+esac
