@@ -39,3 +39,5 @@ Super + Shift + R        Recargar config y barra
 Super + Shift + M        Cerrar sesión
 Super + K                Esta lista
 SUPER + N         Apagar, reiniciar, suspender
+SUPER + A         Claude (ventana flotante)
+SUPER + SHIFT + A Micrófono on/off

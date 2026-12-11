@@ -195,3 +195,4 @@ hl.layer_rule({ name = "blur-menu-bluetooth", match = { namespace = "menu-blueto
 hl.layer_rule({ name = "blur-menu-audio", match = { namespace = "menu-audio" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-menu-bateria", match = { namespace = "menu-bateria" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-osd", match = { namespace = "osd" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ name = "blur-subtitulos", match = { namespace = "subtitulos" }, blur = true, ignore_alpha = 0.3 })

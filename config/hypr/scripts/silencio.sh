@@ -4,12 +4,12 @@ F="$XDG_RUNTIME_DIR/modo-silencio"
 O=~/.config/hypr/scripts/osd-mostrar
 if [ -f "$F" ]; then
   rm -f "$F"
-  swaync-client --dnd-off >/dev/null 2>&1
+  timeout 1 swaync-client --dnd-off >/dev/null 2>&1
   gsettings set org.gnome.desktop.sound event-sounds true 2>/dev/null
   $O silencio off
 else
   touch "$F"
-  swaync-client --dnd-on >/dev/null 2>&1
+  timeout 1 swaync-client --dnd-on >/dev/null 2>&1
   gsettings set org.gnome.desktop.sound event-sounds false 2>/dev/null
   $O silencio on
 fi
