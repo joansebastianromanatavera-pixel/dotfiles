@@ -5,12 +5,15 @@ export PATH="$HOME/.local/bin:$PATH"
 R="$XDG_RUNTIME_DIR"; W="$R/asistente.wav"; PIDF="$R/asistente-rec.pid"; PENS="$R/asistente-pensando"
 S=~/.config/hypr/scripts; O=$S/osd-mostrar; A=~/.local/share/asistente
 # Palabras en inglés que debe reconocer tal cual (puedes añadir las tuyas)
-VOCAB="Hablo en español y uso palabras de programación en inglés: Python, JavaScript, TypeScript, React, Node, HTML, CSS, Linux, Fedora, Hyprland, Waybar, GitHub, Git, commit, push, pull request, merge, branch, bug, debug, deploy, frontend, backend, script, function, array, string, API, endpoint, framework, Claude Code."
+VOCAB="Me llamo Sebastián. Python, commit, pull request. Hablo en español y uso palabras de programación en inglés: Python, JavaScript, TypeScript, React, Node, HTML, CSS, Linux, Fedora, Hyprland, Waybar, GitHub, Git, commit, push, pull request, merge, branch, bug, debug, deploy, frontend, backend, script, function, array, string, API, endpoint, framework, Claude Code."
 es_tarea(){   # ¿suena a trabajo de código o algo exigente?
   local n; n=$(echo "$1" | wc -w)
   [ "$n" -gt 30 ] && return 0
   echo "$1" | grep -qiE 'c[oó]digo|archivo|carpeta|script|programa|funci[oó]n|error|bug|arregla|corrige|crea|cr[eé]ame|haz |hazme|escribe|instala|configura|revisa|analiza|compila|commit|github|p[aá]gina|proyecto|terminal|comando|python|javascript|react|html|css|base de datos|investiga|compara|explica.*(detalle|paso)|planea|organiza|clase|documento|informe|presentaci'
 }
+WH="$A/whisper-cli"; WM="$A/modelo.bin"
+[ -s "$A/modelo-small.bin" ] && WM="$A/modelo-small.bin"   # portátil: modelo más preciso      # reconocimiento de voz
+[ -x "$A/whisper-gpu" ] && [ -s "$A/modelo-turbo.bin" ] && { WH="$A/whisper-gpu"; WM="$A/modelo-turbo.bin"; }
 vivo(){ [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
 pensando(){ [ -n "$(find "$PENS" -mmin -3 2>/dev/null)" ]; }
 
@@ -18,9 +21,22 @@ procesar(){
   BP=; touch "$PENS"; trap 'rm -f "$PENS"; [ -n "$BP" ] && kill $BP 2>/dev/null' EXIT
   [ -f "$A/sonidos/envio.wav" ] && pw-play --volume 0.45 "$A/sonidos/envio.wav" >/dev/null 2>&1 &
   $O pensando
-  TXT=$("$A/whisper-cli" -m "$A/modelo.bin" -l es -nt -np -t 4 --prompt "$VOCAB" -f "$1" 2>/dev/null \
+  if [ "$WH" = "$A/whisper-gpu" ]; then WOPTS="-bs 5"          # con tarjeta gráfica: búsqueda más precisa
+  else WOPTS="-ac $(python3 -c 'import wave,math,sys; w=wave.open(sys.argv[1]); print(min(1500, math.ceil(w.getnframes()/w.getframerate()*50)+128))' "$1" 2>/dev/null || echo 0)"; fi
+  TXT=$("$WH" -m "$WM" $WOPTS -l es -nt -np -t $(nproc) --prompt "$VOCAB" -f "$1" 2>/dev/null \
         | tr '\n' ' ' | sed 's/\[[^]]*\]//g; s/([^)]*)//g; s/^ *//; s/ *$//')
   if [ ${#TXT} -lt 3 ]; then $O aviso "No te escuché"; exit 0; fi
+  PEND="$R/asistente-pendiente.txt"                  # ¿respuesta a "¿quieres que te lo lea?"?
+  if [ -n "$(find "$PEND" -mmin -3 2>/dev/null)" ]; then
+    L=$(printf '%s' "$TXT" | LC_ALL=C.UTF-8 sed 's/.*/\L&/')
+    if echo "$L" | LC_ALL=C.UTF-8 grep -qE '^\W*(s[ií]|claro|dale|ok|okay|vale|por favor|l[eé]e|l[eé]elo|cu[eé]ntame|yes)\b'; then
+      $O ocultar; ASISTENTE_TURNO=1 setsid -f ~/.config/hypr/scripts/hablar-mostrar.py "$(cat "$PEND")" >/dev/null 2>&1
+      rm -f "$PEND"; exit 0
+    elif echo "$L" | LC_ALL=C.UTF-8 grep -qE '^\W*(no|despu[eé]s|luego|ahora no|d[eé]jalo)\b'; then
+      rm -f "$PEND"; $O aviso "Vale, ahí queda"; exit 0
+    fi
+    rm -f "$PEND"                                    # dijiste otra cosa: es un pedido nuevo
+  fi
   $O pensando "$TXT"
   J=$(hyprctl activewindow -j 2>/dev/null)
   read -r CLS GEO <<< "$(echo "$J" | python3 -c 'import json,sys

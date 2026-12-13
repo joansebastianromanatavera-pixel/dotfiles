@@ -31,9 +31,15 @@ def pintar(cairo, cr, lado, w, h, W, H, t, nivel):
     for f, a in ((0, 1), (0.05, 1), (0.14, 0.62), (0.40, 0.22), (1, 0)): m.add_color_stop_rgba(f, 0, 0, 0, a)
     cr.set_source(g); cr.mask(m)
 
+def _principal():
+    d = Gdk.Display.get_default()
+    for i in range(d.get_n_monitors()):
+        m = d.get_monitor(i); g = m.get_geometry()
+        if g.x == 0 and g.y == 0: return m
+    return d.get_monitor(0)
 PIDF = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "borde-claude.pid")
 with open(PIDF, "w") as f: f.write(str(os.getpid()))
-geo = Gdk.Display.get_default().get_monitor(0).get_geometry(); W, H = geo.width, geo.height
+geo = _principal().get_geometry(); W, H = geo.width, geo.height
 T0 = time.monotonic(); estado = {"sale": None}
 signal.signal(signal.SIGTERM, lambda *_: estado.__setitem__("sale", time.monotonic()))
 
@@ -52,6 +58,7 @@ for lado, bordes in anclas.items():
     if vis: win.set_visual(vis)
     win.set_app_paintable(True)
     GtkLayerShell.init_for_window(win)
+    GtkLayerShell.set_monitor(win, _principal())
     GtkLayerShell.set_namespace(win, "borde-claude")
     GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
     GtkLayerShell.set_exclusive_zone(win, -1)

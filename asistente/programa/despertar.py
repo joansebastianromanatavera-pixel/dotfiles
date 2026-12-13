@@ -44,7 +44,8 @@ TURNO = os.path.join(R, "asistente-turno")
 def tu_turno():
     # Justo después de que ella termina tienes 1,5 s para contestar sin decir "Claude".
     try:
-        if time.time() - os.path.getmtime(TURNO) < 1.5: return True
+        t = time.time() - os.path.getmtime(TURNO)
+        if t < 1.9: return t > 0.7
         os.remove(TURNO)
     except OSError: pass
     return False
@@ -60,6 +61,8 @@ def escuchar_pedido(mic, previo, ruido, ya):
     E.parar["v"] = False
     try: os.remove(REC)
     except OSError: pass
+    cancel = os.path.join(R, "asistente-cancelado")
+    if os.path.exists(cancel): ok = False                       # Super + X: no enviar
     if ok: subprocess.Popen([f"{S}/asistente.sh", "procesar", wav], start_new_session=True)
     else: subprocess.Popen([f"{S}/osd-mostrar", "ocultar"])
 

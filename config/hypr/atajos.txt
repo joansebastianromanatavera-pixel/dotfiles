@@ -42,3 +42,4 @@ SUPER + N         Apagar, reiniciar, suspender
 SUPER + A         Claude (ventana flotante)
 SUPER + SHIFT + A Micrófono on/off
 SUPER + SPACE      Hablar con Claude (tocar para hablar / tocar para enviar)
+SUPER + X      Cancelar lo que esté haciendo Claude

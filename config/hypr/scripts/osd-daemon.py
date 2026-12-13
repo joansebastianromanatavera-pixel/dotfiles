@@ -30,11 +30,18 @@ LUNA, CAMPANA = "\U000F0F65", "\U000F009C"
 
 prov = Gtk.CssProvider(); prov.load_from_data(CSS)
 Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+def _principal():
+    d = Gdk.Display.get_default()
+    for i in range(d.get_n_monitors()):
+        m = d.get_monitor(i); g = m.get_geometry()
+        if g.x == 0 and g.y == 0: return m
+    return d.get_monitor(0)
 win = Gtk.Window()
 vis = win.get_screen().get_rgba_visual()
 if vis: win.set_visual(vis)
 win.set_app_paintable(True)
 GtkLayerShell.init_for_window(win)
+GtkLayerShell.set_monitor(win, _principal())
 GtkLayerShell.set_namespace(win, "osd")
 GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)

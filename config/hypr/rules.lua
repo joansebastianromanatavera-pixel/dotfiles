@@ -40,4 +40,4 @@ hl.window_rule({
 -------------------------------------------------
 
 -- Editor de código siempre sólido para leer bien
-hl.window_rule({ name = "codium-opaque", match = { class = "^(codium|VSCodium)$" }, opaque = true })
+-- hl.window_rule({ name = "codium-opaque", match = { class = "^(codium|VSCodium)$" }, opaque = true })

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Isla arriba al centro con el texto mientras la voz lo lee, con un brillo blanco suave al ritmo de la voz.
 # Uso: hablar-mostrar.py "texto"
-import os, sys, signal, subprocess, threading, wave, time, math, array, json, queue, glob
+import os, sys, re, signal, subprocess, threading, wave, time, math, array, json, queue, glob
 import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
@@ -11,7 +11,7 @@ import cairo
 
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
 PID = os.path.join(RUN, "claude-voz.pid")
-DESDE_VOZ = os.path.exists(os.path.join(RUN, "asistente-pensando"))   # respuesta pedida por voz
+DESDE_VOZ = os.path.exists(os.path.join(RUN, "asistente-pensando")) or os.environ.get("ASISTENTE_TURNO") == "1"   # respuesta pedida por voz
 try:                                    # si ya está hablando, lo reemplaza
     with open(PID) as f: os.kill(int(f.read()), signal.SIGTERM)
 except (FileNotFoundError, ProcessLookupError, ValueError): pass
@@ -45,11 +45,18 @@ Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov, Gtk.STY
 brillo = Gtk.CssProvider()
 Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), brillo, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
 
+def _principal():
+    d = Gdk.Display.get_default()
+    for i in range(d.get_n_monitors()):
+        m = d.get_monitor(i); g = m.get_geometry()
+        if g.x == 0 and g.y == 0: return m
+    return d.get_monitor(0)
 win = Gtk.Window()
 vis = win.get_screen().get_rgba_visual()
 if vis: win.set_visual(vis)
 win.set_app_paintable(True)
 GtkLayerShell.init_for_window(win)
+GtkLayerShell.set_monitor(win, _principal())
 GtkLayerShell.set_namespace(win, "subtitulos")
 GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
@@ -88,11 +95,11 @@ signal.signal(signal.SIGTERM, cortar)
 # ---- Texto que aparece letra por letra, cada una desde desenfocada (estilo Gemini) ----
 FD = Pango.FontDescription("Inter"); FD.set_weight(Pango.Weight.NORMAL); FD.set_absolute_size(15 * Pango.SCALE)
 ANCHO_TXT = 520
-TXT = " ".join(palabras)
+TXT = re.sub(r"[ \t]+", " ", re.sub(r" *\n[ \t\n]*", "\n", texto)).strip()     # conserva los saltos de línea
 BYTE = []; _b = 0
 for _c in TXT: BYTE.append(_b); _b += len(_c.encode())
-INICIO = []; _p = 0
-for _w in palabras: INICIO.append(_p); _p += len(_w) + 1
+INICIO = [m.start() for m in re.finditer(r"\S+", TXT)]   # dónde empieza cada palabra
+MAX_ALTO = 560                            # más alto que esto: el texto sube como en un chat
 revelada = [None] * len(TXT)
 FUNDIDO = 0.38                        # segundos que tarda cada letra en enfocarse
 _ANILLO = [(math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)) for k in range(8)]
@@ -105,6 +112,7 @@ def _capa(cr, texto=None, markup=None):
     return lay
 
 def dibujar_texto(cr, ahora=None):
+    cr.translate(0, -estado.get("scroll", 0.0))
     ahora = ahora or time.monotonic(); n = 0
     while n < len(TXT) and revelada[n] is not None and ahora - revelada[n] >= FUNDIDO: n += 1
     esc = GLib.markup_escape_text
@@ -125,9 +133,10 @@ def dibujar_texto(cr, ahora=None):
                 PangoCairo.show_layout(cr, letra)
         cr.set_source_rgba(0.96, 0.96, 0.97, e * 0.35); cr.move_to(x, y); PangoCairo.show_layout(cr, letra)
 
-def alto_texto():
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1); lay = _capa(cairo.Context(s), texto=TXT)
-    return lay.get_pixel_size()[1]
+_medidor = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1))
+def alto_texto(hasta=None):
+    t = TXT if hasta is None else TXT[:hasta]
+    return _capa(_medidor, texto=t or "A").get_pixel_size()[1]
 
 def revelar():
     tr = estado.get("trozo"); ahora = time.monotonic()
@@ -139,6 +148,13 @@ def revelar():
     else: hasta = 0
     for i in range(hasta):
         if revelada[i] is None: revelada[i] = ahora
+    if estado.get("medido") != hasta:                       # la caja crece con el texto
+        estado["medido"] = hasta; estado["alto_obj"] = alto_texto(hasta)
+    alto = estado.get("alto", float(alto_texto(1))); obj = estado.get("alto_obj", alto)
+    if abs(obj - alto) > 0.5:
+        alto += (obj - alto) * 0.25; estado["alto"] = alto
+        area_txt.set_size_request(ANCHO_TXT, int(min(alto, MAX_ALTO)) + 1)
+    estado["scroll"] = max(0.0, alto - MAX_ALTO)
     if any(t is not None and ahora - t < FUNDIDO + 0.05 for t in revelada[max(0, hasta - 40):hasta]) or estado.get("ultimo") != hasta:
         estado["ultimo"] = hasta; area_txt.queue_draw()
 
@@ -292,7 +308,7 @@ def reproducir():
         open(os.path.join(RUN, "asistente-turno"), "w").close()
     GLib.timeout_add(1400, salir)
 
-area_txt.set_size_request(ANCHO_TXT, alto_texto())
+area_txt.set_size_request(ANCHO_TXT, alto_texto(1))
 area_txt.connect("draw", lambda w, cr: dibujar_texto(cr) or False)
 latir(); win.show_all()
 try:                                     # que los clics atraviesen la isla
