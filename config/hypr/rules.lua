@@ -41,3 +41,6 @@ hl.window_rule({
 
 -- Editor de código siempre sólido para leer bien
 -- hl.window_rule({ name = "codium-opaque", match = { class = "^(codium|VSCodium)$" }, opaque = true })
+
+-- Apps de diseño y video siempre sólidas (sin transparencia)
+hl.window_rule({ name = "diseno-opaco", match = { class = "^(resolve|DaVinci Resolve|[Gg]imp.*|org.gimp.GIMP|org.inkscape.Inkscape|inkscape|krita|org.kde.krita|org.kde.kdenlive|kdenlive|com.obsproject.Studio|obs|blender|Blender|figma-linux|darktable|Darktable)$" }, opaque = true })

@@ -53,10 +53,12 @@ except Exception: pass' 2>/dev/null)
 [Contexto automático. Úsalo solo si mi petición se refiere a lo que estoy viendo: ventana activa \"$CLS\", título \"$TIT\". Captura de esa ventana: $IMG]"
   SEGUIR=--continue                                  # "Claude, nueva conversación" empieza de cero
   echo "$TXT" | grep -qi "nueva conversaci" && SEGUIR=
+  U=~/.cache/asistente-ultima                         # 2 h sin hablarle: empieza conversación nueva
+  [ -n "$(find "$U" -mmin -120 2>/dev/null)" ] || SEGUIR=; touch "$U"
   # Preguntas simples → modelo rápido (Haiku). Código o tareas exigentes → Opus.
-  if es_tarea "$TXT"; then MOD="--model opus"; else MOD="--model haiku --effort low"; fi
+  if es_tarea "$TXT"; then MOD="--model sonnet --effort medium"; else MOD="--model haiku --effort low"; fi   # Sonnet gasta mucho menos que Opus
   pedir(){ cd ~/asistente && claude -p $SEGUIR $1 --permission-mode auto --add-dir "$HOME" -- "$P" > "$R/asistente-respuesta.txt" 2>&1; }
-  { pedir "$MOD" || { [ "$MOD" != "--model opus" ] && pedir ""; }; } &
+  { pedir "$MOD" || { [ "$MOD" != "--model sonnet --effort medium" ] && pedir ""; }; } &
   CP=$!; N=0
   while kill -0 $CP 2>/dev/null; do                  # tareas largas: la isla se achica a "borde de luz"
     touch "$PENS"; sleep 1; N=$((N+1)); if [ $N -eq 6 ]; then                            # en segundo plano: solo el borde de luz
