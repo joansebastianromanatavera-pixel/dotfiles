@@ -294,6 +294,7 @@ ninja-build
 nmap-ncat
 nm-connection-editor
 nodejs
+nodejs22
 nodejs22-npm
 nss-mdns
 ntfs-3g
