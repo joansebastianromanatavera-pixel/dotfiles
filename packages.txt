@@ -36,6 +36,7 @@ btop
 btrfs-assistant
 btrfs-progs
 bzip2
+calf
 cava
 chrony
 cifs-utils
@@ -84,6 +85,7 @@ dracut-config-rescue
 dracut-live
 dracut-network
 e2fsprogs
+easyeffects
 ed
 efibootmgr
 ethtool
@@ -253,6 +255,7 @@ logrotate
 loupe
 lrzsz
 lsof
+lsp-plugins-lv2
 lvm2
 mactel-boot
 mailcap
