@@ -16,13 +16,13 @@
     "equalizer#0": {
       "bypass": false,
       "input-gain": -6.0,
-      "output-gain": 0.0,
+      "output-gain": 3.0,
       "mode": "IIR",
       "num-bands": 8,
       "split-channels": false,
       "left": {
         "band0": {
-          "frequency": 110,
+          "frequency": 130,
           "gain": 0,
           "q": 0.7,
           "type": "Hi-pass",
@@ -32,8 +32,8 @@
           "solo": false
         },
         "band1": {
-          "frequency": 250,
-          "gain": 3.5,
+          "frequency": 230,
+          "gain": 4.0,
           "q": 1.0,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -42,9 +42,9 @@
           "solo": false
         },
         "band2": {
-          "frequency": 340,
-          "gain": 3.0,
-          "q": 1.2,
+          "frequency": 420,
+          "gain": 4.0,
+          "q": 1.0,
           "type": "Bell",
           "mode": "RLC (BT)",
           "slope": "x1",
@@ -53,7 +53,7 @@
         },
         "band3": {
           "frequency": 950,
-          "gain": -7.0,
+          "gain": -6.0,
           "q": 1.1,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -62,9 +62,9 @@
           "solo": false
         },
         "band4": {
-          "frequency": 3000,
-          "gain": 2.0,
-          "q": 0.9,
+          "frequency": 2100,
+          "gain": 2.5,
+          "q": 0.8,
           "type": "Bell",
           "mode": "RLC (BT)",
           "slope": "x1",
@@ -72,8 +72,8 @@
           "solo": false
         },
         "band5": {
-          "frequency": 5000,
-          "gain": 1.0,
+          "frequency": 4600,
+          "gain": 3.5,
           "q": 1.2,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -104,7 +104,7 @@
       },
       "right": {
         "band0": {
-          "frequency": 110,
+          "frequency": 130,
           "gain": 0,
           "q": 0.7,
           "type": "Hi-pass",
@@ -114,8 +114,8 @@
           "solo": false
         },
         "band1": {
-          "frequency": 250,
-          "gain": 3.5,
+          "frequency": 230,
+          "gain": 4.0,
           "q": 1.0,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -124,9 +124,9 @@
           "solo": false
         },
         "band2": {
-          "frequency": 340,
-          "gain": 3.0,
-          "q": 1.2,
+          "frequency": 420,
+          "gain": 4.0,
+          "q": 1.0,
           "type": "Bell",
           "mode": "RLC (BT)",
           "slope": "x1",
@@ -135,7 +135,7 @@
         },
         "band3": {
           "frequency": 950,
-          "gain": -7.0,
+          "gain": -6.0,
           "q": 1.1,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -144,9 +144,9 @@
           "solo": false
         },
         "band4": {
-          "frequency": 3000,
-          "gain": 2.0,
-          "q": 0.9,
+          "frequency": 2100,
+          "gain": 2.5,
+          "q": 0.8,
           "type": "Bell",
           "mode": "RLC (BT)",
           "slope": "x1",
@@ -154,8 +154,8 @@
           "solo": false
         },
         "band5": {
-          "frequency": 5000,
-          "gain": 1.0,
+          "frequency": 4600,
+          "gain": 3.5,
           "q": 1.2,
           "type": "Bell",
           "mode": "RLC (BT)",
@@ -192,7 +192,7 @@
       "amount": 10.0,
       "harmonics": 9.0,
       "scope": 250.0,
-      "floor": 60.0,
+      "floor": 100.0,
       "floor-active": true,
       "blend": 0.0
     },
