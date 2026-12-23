@@ -1,0 +1,6 @@
+[soe][BassEnhancer#0]
+amount=12
+floor=50
+floorActive=true
+harmonics=9
+scope=180

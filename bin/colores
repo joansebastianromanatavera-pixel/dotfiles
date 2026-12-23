@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# colores on  → colores vivos y negros profundos      colores off → colores originales (para editar fotos/video)
+F=~/.config/hypr/colores-vivos
+case "${1:-}" in
+  on)  touch $F ;;
+  off) rm -f $F ;;
+  *)   [ -f $F ] && echo "Colores vivos: activados" || echo "Colores vivos: desactivados"; exit ;;
+esac
+hyprctl reload >/dev/null; echo "Colores vivos: $1"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Sonido mejorado (EasyEffects)
+After=pipewire-pulse.service wireplumber.service
+[Service]
+ExecStart=/usr/bin/easyeffects --hide-window
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=default.target

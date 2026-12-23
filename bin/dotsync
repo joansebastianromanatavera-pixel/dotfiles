@@ -67,6 +67,13 @@ dnf repoquery --userinstalled --qf '%{name}\n' 2>/dev/null | sort -u > $D/packag
 flatpak list --app --columns=application 2>/dev/null > $D/flatpaks.txt || true
 cp -f ~/.config/hypr/paquetes-congelados.txt $D/ 2>/dev/null || true
 
+# --- Sonido (EasyEffects: presets, sala virtual y autoload) y comandos nuevos
+for E in ~/.config/easyeffects ~/.local/share/easyeffects; do
+  [ -d "$E" ] && mkdir -p "$D/easyeffects/${E#$HOME/}" && rsync -a --delete "${EX[@]}" "$E/" "$D/easyeffects/${E#$HOME/}/"
+done
+for b in colores red-propia pantalla-extra ver-pantalla mic-vigia.sh; do [ -f ~/.local/bin/$b ] && cp -f ~/.local/bin/$b $D/bin/; done
+cp -f ~/.config/systemd/user/{easyeffects.service,mic-vigia.service} $D/systemd-user/ 2>/dev/null || true
+
 cd $D
 git add -A
 if git diff --cached --quiet; then

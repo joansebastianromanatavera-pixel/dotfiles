@@ -1,0 +1,18 @@
+[Presets]
+lastLoadedOutputPreset=Parlantes Mac
+
+[StreamInputs]
+inputDevice=alsa_input.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Mic1__source
+
+[StreamOutputs]
+blocklist=pw-play,paplay
+mostUsedPresets=Parlantes Mac
+outputDevice=alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink
+plugins=equalizer#0,bass_enhancer#0,exciter#0,compressor#0,stereo_tools#0,limiter#0
+usedPresets=Parlantes Mac:2
+
+[Window]
+height=506
+outputAutoloadingUsesFallback=true
+visiblePresetSheetPage=autoloadingPage
+width=941
