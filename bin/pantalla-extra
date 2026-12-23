@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Uso: pantalla-extra        → pantalla extra 1920x1080 (para el portátil)
+#      pantalla-extra ipad   → pantalla extra 4:3 (para el iPad)
+#      pantalla-extra off    → la quita
+# Protegida con usuario y contraseña cifrados (~/.config/wayvnc/config).
+O=~/.config/hypr/scripts/osd-mostrar
+avisa(){ [ -x $O ] && $O aviso "$1" || notify-send "Pantalla extra" "$1"; }
+apagar(){ pkill -x wayvnc; for n in EXTRA IPAD; do hyprctl output remove $n >/dev/null 2>&1; done; }
+case "${1:-}" in
+  off) apagar; avisa "Pantalla extra apagada"; exit ;;
+  ipad) N=IPAD ;;
+  *) N=EXTRA ;;
+esac
+apagar; sleep 0.5
+hyprctl output create headless $N >/dev/null; sleep 1
+setsid -f wayvnc -o $N -f 60 >/dev/null 2>&1
+# Direcciones: la de tu red propia (sin internet) primero, luego Tailscale (otra red), luego la del wifi/cable
+IPS=$(hostname -I | tr ' ' '\n' | grep -v '^$' | awk '/^10\.42\./{print 1,$0;next} /^100\./{print 2,$0;next} {print 3,$0}' | sort | cut -d' ' -f2)
+avisa "Pantalla extra lista: $(echo "$IPS" | head -1):5901"
+echo "Conéctate a una de estas (para quitarla: pantalla-extra off):"
+for i in $IPS; do case $i in 10.42.*) t="red propia, sin internet";; 100.*) t="Tailscale, desde cualquier red";; *) t="misma red";; esac; echo "  $i:5901   ($t)"; done
+grep -E '^(username|password)' ~/.config/wayvnc/config

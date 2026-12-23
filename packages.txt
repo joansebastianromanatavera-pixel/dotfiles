@@ -399,10 +399,12 @@ systemd
 systemd-oomd-defaults
 systemd-resolved
 systemd-udev
+tailscale
 tar
 tcpdump
 teamd
 thermald
+tigervnc
 time
 tinysparql
 tiwilink-firmware
@@ -422,6 +424,7 @@ vim-minimal
 virtualbox-guest-additions
 vte-profile
 waybar
+wayvnc
 wget2-wget
 which
 whois

@@ -199,3 +199,7 @@ hl.layer_rule({ name = "blur-subtitulos", match = { namespace = "subtitulos" }, 
 
 -- Isla del asistente: difumina solo la isla, no el espacio transparente que la rodea
 hl.layer_rule({ name = "isla-suave", match = { namespace = "^(osd|subtitulos)$" }, blur = true, ignore_alpha = 0.5 })
+
+-- Pantallas extra por la red (comando: pantalla-extra)
+hl.monitor({ output = "EXTRA", mode = "1920x1080@60", position = "auto-right", scale = 1 })
+hl.monitor({ output = "IPAD",  mode = "1600x1200@60", position = "auto-right", scale = 1.25 })

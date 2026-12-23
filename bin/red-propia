@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Uso: red-propia      → este equipo crea su propio wifi (sin internet ni router). El iPad u otro equipo se conecta a él.
+#      red-propia off  → vuelve a tu wifi normal
+O=~/.config/hypr/scripts/osd-mostrar; F=~/.config/red-propia
+avisa(){ [ -x $O ] && $O aviso "$1" || notify-send "Red propia" "$1"; }
+if [ "${1:-}" = off ]; then nmcli con down Hotspot >/dev/null 2>&1; avisa "Red propia apagada"; exit; fi
+[ -f $F ] || { echo "$(tr -dc 'a-z0-9' < /dev/urandom | head -c 10)" > $F; chmod 600 $F; }
+W=$(nmcli -t -f DEVICE,TYPE dev | awk -F: '$2=="wifi"{print $1; exit}')
+[ -z "$W" ] && { echo "Este equipo no tiene wifi"; exit 1; }
+S="Pantalla-$(hostname -s)"
+nmcli dev wifi hotspot ifname "$W" ssid "$S" password "$(cat $F)" >/dev/null || { echo "Tu tarjeta wifi no pudo crear la red"; exit 1; }
+avisa "Wifi \"$S\" listo"
+echo "Wifi: $S   Contraseña: $(cat $F)   Este equipo es 10.42.0.1"

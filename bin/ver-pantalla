@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Uso: ver-pantalla 192.168.1.3   → muestra aquí la pantalla extra de ese equipo (F8 → salir)
+[ -z "${1:-}" ] && { echo "Uso: ver-pantalla IP-del-otro-equipo"; exit 1; }
+exec vncviewer -FullScreen "$1::5901"
