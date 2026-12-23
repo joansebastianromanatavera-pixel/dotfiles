@@ -182,7 +182,7 @@ hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 hl.config({ decoration = { fullscreen_opacity = 0.75 } })
 
 -- Pantallas: portátil a la izquierda, HDMI a la derecha (sin recalcular al conectar)
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1.25 })
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0",        scale = 1.0 })
 hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })
 
 -- Color neutro detrás de todo (se ve en las transiciones en lugar de negro)
@@ -203,3 +203,10 @@ hl.layer_rule({ name = "isla-suave", match = { namespace = "^(osd|subtitulos)$" 
 -- Pantallas extra por la red (comando: pantalla-extra)
 hl.monitor({ output = "EXTRA", mode = "1920x1080@60", position = "auto-right", scale = 1 })
 hl.monitor({ output = "IPAD",  mode = "1600x1200@60", position = "auto-right", scale = 1.25 })
+
+-- Colores vivos y negros profundos (comando: colores on / colores off)
+if io.open(os.getenv("HOME") .. "/.config/hypr/colores-vivos") then
+  hl.config({ decoration = { screen_shader = os.getenv("HOME") .. "/.config/hypr/shaders/vivo.frag" } })
+end
+-- VSCodium, Discord y demás apps Electron nítidas (nativas, no en modo compatibilidad)
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")

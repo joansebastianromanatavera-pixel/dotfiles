@@ -2,7 +2,7 @@
 F="$XDG_RUNTIME_DIR/brillo-guardado"
 [ -f "$F" ] || exit 0
 T=$(cat "$F"); C=$(cat /sys/class/backlight/*/brightness | head -n1)
-PASOS=60        # más pasos = más continuo
+PASOS=${PASOS:-60}        # más pasos = más continuo
 DURACION=${DURACION:-2.3}    # segundos
 P=$(awk -v d=$DURACION -v n=$PASOS 'BEGIN{print d/n}')
 for i in $(seq 1 $PASOS); do
