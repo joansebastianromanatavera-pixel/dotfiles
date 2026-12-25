@@ -1,0 +1,9 @@
+[Unit]
+Description=Ajuste de sonido solo en los parlantes internos
+After=easyeffects.service
+[Service]
+ExecStart=%h/.local/bin/sonido-auto
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=default.target

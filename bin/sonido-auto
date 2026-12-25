@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# El ajuste "Parlantes Mac" solo suena en los parlantes del portátil. Audífonos (cable o Bluetooth),
+# monitor o cualquier otra salida: sonido original. Revisa cada vez que cambia la salida de audio.
+parlantes(){
+  local s=$(pactl get-default-sink)
+  case "$s" in *Speaker*) return 0 ;; bluez*|*HDMI*|*Headphones*|*usb*) return 1 ;; esac
+  pactl -f json list sinks 2>/dev/null | jq -e --arg n "$s" '.[] | select(.name==$n) | .active_port | test("speaker"; "i")' >/dev/null
+}
+aplicar(){
+  if parlantes; then E=on; else E=off; fi
+  [ "$E" = "${ANTES:-}" ] && return
+  if [ $E = on ]; then easyeffects -l "Parlantes Mac"; easyeffects -b 2; else easyeffects -b 1; fi
+  ANTES=$E
+}
+sleep 5; aplicar
+pactl subscribe | while read -r l; do
+  case "$l" in *"on server"*|*"on sink #"*|*"on card"*) sleep 0.4; aplicar ;; esac
+done
